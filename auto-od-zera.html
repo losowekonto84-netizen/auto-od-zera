@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Auto od zera do znawcy — z garażem 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f6;--pn:#fff;--tx:#14212a;--mu:#5a6b75;--ln:#d5dde1;--ac:#1c4f6b;--am:#b86e00;--ic:#0a7ea4;--ok:#1b7a43;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e1a21;--pn:#162631;--tx:#e6eef2;--mu:#93a7b2;--ln:#28404e;--ac:#7fc4e0;--am:#f2b84b;--ic:#5cc8f0;--ok:#5fd68c;--no:#ff8a80}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e1a21;--pn:#162631;--tx:#e6eef2;--mu:#93a7b2;--ln:#28404e;--ac:#7fc4e0;--am:#f2b84b;--ic:#5cc8f0;--ok:#5fd68c;--no:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Barlow,system-ui,sans-serif;padding-bottom:88px}
+h1,h2,h3,.nv button{font-family:"Barlow Semi Condensed",system-ui,sans-serif}
+header{padding:18px 16px 10px;max-width:720px;margin:auto}
+h1{font-size:28px;margin:0 0 8px;line-height:1.1}
+.lv{display:flex;justify-content:space-between;font-size:14px;color:var(--mu)}
+.lv b{color:var(--tx);font-size:16px}
+.bar{height:8px;background:var(--ln);border-radius:4px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .5s}
+main{max-width:720px;margin:auto;padding:0 16px}
+section{display:none}section.on{display:block}
+h2{font-size:24px;margin:18px 0 6px}h3{font-size:19px;margin:20px 0 4px}
+p{margin:6px 0}.mu{color:var(--mu);font-size:14px}
+.card{background:var(--pn);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;margin:10px 0}
+figure{margin:0}
+.figure{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px;margin:10px 0}
+.figure svg{display:block;width:100%;height:auto;overflow:visible}
+.figcap{font-size:13px;color:var(--mu);margin:4px 4px 0;text-align:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.two .figure{margin:0;padding:8px}
+@media(max-width:400px){.two{grid-template-columns:1fr}}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pill,.btn{border:1px solid var(--ln);background:var(--pn);color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.pill.on,.btn.pri{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.btn{border-radius:8px}
+.nv{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--pn);border-top:1px solid var(--ln);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px);padding-top:6px;z-index:5;overflow-x:auto;scrollbar-width:none}
+.nv::-webkit-scrollbar{display:none}
+.nv button{flex:1 0 auto;border:0;background:none;color:var(--mu);font-size:13px;font-weight:700;padding:8px 9px;cursor:pointer;white-space:nowrap}
+.nv button.on{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+details{background:var(--pn);border:1px solid var(--ln);border-radius:8px;margin:6px 0}
+summary{padding:11px 14px;cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--mu)}details[open] summary::after{content:"–"}
+details.rd summary{color:var(--ok)}details.rd summary::before{content:"✓ "}
+details p{padding:0 14px 12px;margin:0}
+input[type=search]{width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--ln);background:var(--pn);color:var(--tx);font:inherit}
+.gb{height:14px;background:var(--ln);border-radius:7px;overflow:hidden;margin:3px 0 10px}
+.gb i{display:block;height:100%;width:0;transition:width .15s}
+.row{display:flex;justify-content:space-between;font-size:14px}
+input[type=range]{width:100%}
+.t{border-left:4px solid var(--am)}.n{border-left:4px solid var(--ic)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:top}th{background:var(--pn)}
+.wrap{overflow-x:auto}
+.q button{display:block;width:100%;text-align:left;margin:5px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.q button.ok{border-color:var(--ok);color:var(--ok)}.q button.bad{border-color:var(--no);color:var(--no)}
+.ex{font-size:14px;color:var(--mu);margin-top:6px}
+.hot{cursor:pointer}
+.hot circle{fill:var(--pn);stroke:var(--ac);stroke-width:2;transition:.15s}
+.hot text{fill:var(--ac);font:700 10px Barlow,sans-serif;pointer-events:none}
+.hot:hover circle,.hot.on circle{fill:var(--ac)}
+.hot:hover text,.hot.on text{fill:#fff}
+/* animacje SVG */
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@keyframes dashmove{to{stroke-dashoffset:-60}}
+@keyframes pv{0%,100%{transform:translateY(-5px)}50%{transform:translateY(5px)}}
+@keyframes ph{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+@keyframes pdl{0%,100%{transform:translate(-4px,-4px)}50%{transform:translate(4px,4px)}}
+@keyframes pdr{0%,100%{transform:translate(4px,4px)}50%{transform:translate(-4px,-4px)}}
+@keyframes bump{0%,100%{transform:translateY(0)}45%{transform:translateY(-9px)}60%{transform:translateY(2px)}}
+@keyframes spring{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.72)}60%{transform:scaleY(1.05)}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.9}}
+.flow{stroke-dasharray:7 7;animation:dashmove 1s linear infinite}
+.spinner{animation:spin 3s linear infinite}
+.bp{animation:pv 1.2s ease-in-out infinite}
+.bph{animation:ph 1.1s ease-in-out infinite}
+.bpdl{animation:pdl 1.2s ease-in-out infinite}
+.bpdr{animation:pdr 1.2s ease-in-out infinite}
+.wheelbump{animation:bump 2.4s ease-in-out infinite}
+.springz{animation:spring 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+/* garaż 3D */
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(120% 90% at 50% 0%,#33566b 0%,#1b2e3a 55%,#122029 100%)}
+#cv{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:grab}
+#cv:active{cursor:grabbing}
+.stage .hud{position:absolute;left:10px;top:10px;font-size:12px;color:#cfe4ef;background:#0a1620b8;padding:5px 9px;border-radius:8px;pointer-events:none;max-width:70%}
+.stage .zoomhint{position:absolute;right:10px;bottom:10px;font-size:11px;color:#9fd0e6;background:#0a1620b8;padding:4px 8px;border-radius:8px;pointer-events:none}
+.tb3d{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tb3d .btn,.tb3d .pill{font-size:14px;padding:8px 12px}
+.tb3d .btn[disabled]{opacity:.4;cursor:default}
+.pdat{margin-top:8px;background:var(--pn);border:1px solid var(--ln);border-left:4px solid var(--ic);border-radius:10px;padding:10px 14px;min-height:70px}
+.pdat h3{margin:0 0 4px;font-size:18px}
+.pdat p{font-size:14px;margin:4px 0}
+.pdat .close{float:right;border:0;background:none;color:var(--mu);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+#cvP{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:grab;background:#0f1b23}
+#cvP:active{cursor:grabbing}
+.ovl{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0a1620d9;color:#dbeaf2;text-align:center;padding:16px}
+.ovl .mu{color:#9fd0e6;font-size:13px;max-width:300px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Auto od zera do znawcy</h1>
+<div class="lv"><span>Twój poziom: <b id="lvn"></b></span><span id="lvp"></span></div>
+<div class="bar"><i id="lvb"></i></div>
+</header>
+<main>
+<section id="t0" class="on">
+<h2>Jak działa silnik</h2>
+<p>Silnik spalinowy to w gruncie rzeczy pompa powietrza. Zasysa powietrze z paliwem, podpala je małym wybuchem i zamienia siłę wybuchu w ruch. Robi to w cyklu 4 suwów (ruchów tłoka). Popatrz na animację — tłok, korbowód i wał ruszają się dokładnie tak, jak w prawdziwym silniku.</p>
+
+<div class="figure">
+<svg id="engsvg" viewBox="0 0 360 300" role="img" aria-label="Animowany przekrój silnika czterosuwowego: tłok, korbowód, wał i zawory">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#67757f"/><stop offset=".45" stop-color="#c3cfd6"/><stop offset="1" stop-color="#66747e"/>
+</linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#55636d"/><stop offset=".5" stop-color="#9fb0ba"/><stop offset="1" stop-color="#4e5c66"/>
+</linearGradient>
+<radialGradient id="fire" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#fff8d0"/><stop offset=".5" stop-color="#f2b84b"/><stop offset="1" stop-color="#d9541c" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<!-- korba -->
+<circle cx="165" cy="231" r="30" fill="#182630" stroke="url(#metal)" stroke-width="5"/>
+<line id="rod" x1="165" y1="76" x2="165" y2="196" stroke="#b9c6ce" stroke-width="8" stroke-linecap="round"/>
+<circle id="crankPin" cx="165" cy="196" r="7" fill="#dfe8ed" stroke="#2b3943" stroke-width="2"/>
+<!-- kanały -->
+<line x1="18" y1="39" x2="103" y2="39" stroke="#2f8fbd" stroke-width="12" stroke-linecap="round"/>
+<line x1="227" y1="39" x2="338" y2="39" stroke="#a2603a" stroke-width="12" stroke-linecap="round"/>
+<line x1="30" y1="39" x2="100" y2="39" stroke="#5cc8f0" stroke-width="3" class="flow"/>
+<!-- głowica -->
+<rect x="101" y="26" width="128" height="26" rx="4" fill="url(#metal)" stroke="#2b3943" stroke-width="1.5"/>
+<!-- blok / ścianki cylindra -->
+<rect x="103" y="52" width="14" height="150" rx="3" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="213" y="52" width="14" height="150" rx="3" fill="url(#wall)" stroke="#2b3943"/>
+<!-- gaz w cylindrze -->
+<rect id="gas" x="117" y="52" width="96" height="9" fill="#5cc8f0" opacity=".35"/>
+<!-- świeca -->
+<rect x="161" y="4" width="8" height="22" rx="2" fill="#c3cfd6" stroke="#2b3943"/>
+<circle id="spark" cx="165" cy="58" r="20" fill="url(#fire)" opacity="0"/>
+<circle id="spark2" cx="165" cy="58" r="5" fill="#fff6c9" opacity="0"/>
+<!-- tłok -->
+<g id="pist">
+<rect x="119" y="61" width="92" height="30" rx="3" fill="url(#metal)" stroke="#2b3943" stroke-width="1.5"/>
+<line x1="119" y1="67" x2="211" y2="67" stroke="#2b3943" stroke-width="2"/>
+<line x1="119" y1="71" x2="211" y2="71" stroke="#2b3943" stroke-width="2"/>
+<circle cx="165" cy="76" r="5.5" fill="#2b3943"/>
+</g>
+<!-- zawory -->
+<g id="vIn"><rect x="128" y="6" width="5" height="42" fill="#c3cfd6"/><path d="M120 48 h21" stroke="#c3cfd6" stroke-width="6" stroke-linecap="round"/></g>
+<g id="vEx"><rect x="197" y="6" width="5" height="42" fill="#c3cfd6"/><path d="M189 48 h21" stroke="#c3cfd6" stroke-width="6" stroke-linecap="round"/></g>
+<!-- podpisy -->
+<text x="8" y="150" font-size="10" fill="#93a7b2">tłok</text>
+<text x="8" y="200" font-size="10" fill="#93a7b2">korbowód</text>
+<text x="8" y="262" font-size="10" fill="#93a7b2">wał korbowy</text>
+<text x="246" y="76" font-size="10" fill="#93a7b2">zawór</text>
+<text x="246" y="90" font-size="10" fill="#93a7b2">wydechowy</text>
+<text x="112" y="20" font-size="10" fill="#93a7b2">świeca</text>
+</svg>
+<div class="row" style="align-items:center;gap:10px;margin-top:4px">
+<span id="phaseTxt" class="mu">Suw ssania</span>
+<button class="btn" id="engPlay" style="margin-left:auto">Pauza</button>
+</div>
+<div class="pills" id="pills"></div>
+<h3 id="sn"></h3><p id="sd"></p>
+</div>
+
+<h3>Silnik od środka, na żywo</h3>
+<p>Zwróć uwagę na dwie rzeczy: tłok jedzie w dół i w górę, ale wał cały czas się <b>obraca</b> — korbowód zamienia ruch prosty na obrotowy. I że tylko jeden z czterech suwów daje moc, pozostałe trzy przygotowują wybuch.</p>
+
+<h3>Trzy rzeczy do zapamiętania</h3>
+<div class="card"><b>Benzyna i diesel.</b> Benzyna zapala się od iskry ze świecy. Diesel nie ma świec zapłonowych: powietrze jest tak mocno sprężone, że się rozgrzewa, a wtryśnięty olej napędowy zapala się sam. Diesel ma zwykle więcej siły przy niskich obrotach, benzyna lubi się kręcić.</div>
+<div class="card"><b>KM i Nm.</b> Moment obrotowy (Nm) to siła, z jaką silnik „szarpie”. Moc (KM) to jak szybko potrafi tę siłę wykorzystywać. Nm czujesz przy ruszaniu, KM przy wysokiej prędkości.</div>
+<div class="card"><b>Układ cylindrów.</b> Rzędowy: cylindry w jednym rzędzie (najpopularniejszy, np. R4). V6 i V8: dwa rzędy ustawione w literę V. Boxer: cylindry leżą poziomo i „biją się” na boki. Tak jest np. w Subaru Impreza. Dzięki temu silnik jest niski i auto ma niższy środek ciężkości.</div>
+
+<h3>Rzędowy, V i boxer — porównanie</h3>
+<div class="two">
+<div class="figure"><svg viewBox="0 0 160 110" role="img" aria-label="Silnik rzędowy R4">
+<rect x="46" y="18" width="68" height="12" rx="3" fill="url(#metal)" stroke="#2b3943"/>
+<rect x="52" y="30" width="12" height="52" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="72" y="30" width="12" height="52" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="92" y="30" width="12" height="52" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="52" y="36" width="12" height="16" fill="#b9c6ce" class="bp"/>
+<rect x="72" y="36" width="12" height="16" fill="#b9c6ce" class="bp" style="animation-delay:-.3s"/>
+<rect x="92" y="36" width="12" height="16" fill="#b9c6ce" class="bp" style="animation-delay:-.6s"/>
+<rect x="44" y="82" width="72" height="14" rx="4" fill="#3a4a55"/>
+<text x="80" y="106" font-size="10" fill="#93a7b2" text-anchor="middle">R4 — pionowo</text>
+</svg><div class="figcap">Cztery cylindry w jednym rzędzie, stoją prosto. Prosty i tani.</div></div>
+<div class="figure"><svg viewBox="0 0 160 110" role="img" aria-label="Silnik widlasty V6">
+<g transform="translate(80,60)">
+<g transform="rotate(-30)"><rect x="-7" y="-40" width="14" height="40" fill="url(#wall)" stroke="#2b3943"/><rect x="-7" y="-34" width="14" height="14" fill="#b9c6ce" class="bpdl"/></g>
+<g transform="rotate(30)"><rect x="-7" y="-40" width="14" height="40" fill="url(#wall)" stroke="#2b3943"/><rect x="-7" y="-34" width="14" height="14" fill="#b9c6ce" class="bpdr"/></g>
+<circle cx="0" cy="0" r="12" fill="#3a4a55" stroke="url(#metal)" stroke-width="2"/>
+</g>
+<text x="80" y="106" font-size="10" fill="#93a7b2" text-anchor="middle">V6 — dwa rzędy</text>
+</svg><div class="figcap">Dwa rzędy pod kątem. Krótszy i niższy niż R6, ale bardziej złożony.</div></div>
+<div class="figure"><svg viewBox="0 0 160 110" role="img" aria-label="Silnik bokser">
+<g transform="translate(80,58)">
+<rect x="-58" y="-9" width="44" height="18" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="14" y="-9" width="44" height="18" fill="url(#wall)" stroke="#2b3943"/>
+<rect x="-52" y="-7" width="18" height="14" fill="#b9c6ce" class="bph"/>
+<rect x="34" y="-7" width="18" height="14" fill="#b9c6ce" class="bph" style="animation-delay:-.55s"/>
+<rect x="-14" y="-12" width="28" height="24" rx="3" fill="#3a4a55" stroke="url(#metal)" stroke-width="2"/>
+</g>
+<text x="80" y="106" font-size="10" fill="#93a7b2" text-anchor="middle">Boxer — poziomo</text>
+</svg><div class="figcap">Cylindry leżą na boki i biją się na zewnątrz. Niski środek ciężkości.</div></div>
+</div>
+<p class="mu">Animacje pokazują tylko ideę ruchu. W prawdziwym silniku wszystko dzieje się tysiące razy na minutę, a całością steruje komputer (ECU) i rozrząd.</p>
+</section>
+
+<section id="t1">
+<h2>Z czego składa się auto</h2>
+<p class="mu">Najpierw popatrz na rysunek — stuknij numer, żeby zobaczyć, gdzie dana część siedzi. Potem rozwiń listę poniżej. Każda przeczytana część zwiększa Twój poziom.</p>
+
+<div class="figure">
+<svg id="anat" viewBox="0 0 360 175" role="img" aria-label="Samochód z zaznaczonymi częściami">
+<defs>
+<linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#d94a4a"/><stop offset=".55" stop-color="#b3282e"/><stop offset="1" stop-color="#7d1a20"/>
+</linearGradient>
+</defs>
+<ellipse cx="182" cy="150" rx="152" ry="9" fill="#000" opacity=".16"/>
+<path d="M26 118 C26 100 40 93 62 91 L94 89 C110 67 128 57 160 57 L214 57 C246 57 259 69 273 89 L307 93 C327 96 336 104 336 118 L336 126 C336 132 330 137 321 137 L41 137 C31 137 26 132 26 126 Z" fill="url(#paint)" stroke="#5d1116" stroke-width="1.5"/>
+<path d="M112 85 C124 69 137 65 159 65 L177 65 L177 85 Z" fill="#9fd6ee" opacity=".8"/>
+<path d="M187 65 L213 65 C235 65 248 73 259 85 L187 85 Z" fill="#9fd6ee" opacity=".8"/>
+<rect x="60" y="96" width="216" height="7" rx="3" fill="#5d1116" opacity=".45"/>
+<circle cx="95" cy="134" r="25" fill="#1c2730"/><circle cx="95" cy="134" r="12" fill="#9fb0ba"/><circle cx="95" cy="134" r="4" fill="#54636d"/>
+<circle cx="273" cy="134" r="25" fill="#1c2730"/><circle cx="273" cy="134" r="12" fill="#9fb0ba"/><circle cx="273" cy="134" r="4" fill="#54636d"/>
+<rect x="322" y="102" width="13" height="11" rx="4" fill="#f2b84b"/>
+<rect x="27" y="104" width="11" height="9" rx="3" fill="#ff6b5e"/>
+<g id="spots"></g>
+</svg>
+<div class="figcap">Przekrój boczny auta spalinowego. Stuknij numer.</div>
+</div>
+<div class="pdat" id="anatInfo"><span class="mu">Wybrana część pojawi się tutaj.</span></div>
+
+<h3>Jak napęd trafia na koła</h3>
+<div class="figure">
+<svg id="drv" viewBox="0 0 340 210" role="img" aria-label="Trzy rodzaje napędu: na przód, na tył, na cztery koła">
+<rect x="112" y="16" width="116" height="178" rx="26" fill="#2b3d4a" stroke="#7fc4e0" stroke-width="1.5"/>
+<rect x="96" y="36" width="18" height="34" rx="4" fill="#1c2730"/>
+<rect x="226" y="36" width="18" height="34" rx="4" fill="#1c2730"/>
+<rect x="96" y="140" width="18" height="34" rx="4" fill="#1c2730"/>
+<rect x="226" y="140" width="18" height="34" rx="4" fill="#1c2730"/>
+<rect x="140" y="42" width="60" height="34" rx="5" fill="#8b98a1" stroke="#c3cfd6"/>
+<text x="170" y="64" font-size="9" fill="#101c24" text-anchor="middle" font-weight="700">SILNIK</text>
+<rect x="160" y="78" width="20" height="18" rx="3" fill="#6f7d87"/>
+<text x="170" y="91" font-size="8" fill="#e6eef2" text-anchor="middle">skrzynia</text>
+<line id="drvShaft" x1="170" y1="98" x2="170" y2="152" stroke="#f2b84b" stroke-width="5" stroke-dasharray="6 4"/>
+<g id="drvF"><line x1="170" y1="76" x2="105" y2="54" stroke="#5fd68c" stroke-width="4" class="flow"/><line x1="170" y1="76" x2="235" y2="54" stroke="#5fd68c" stroke-width="4" class="flow"/></g>
+<g id="drvR"><line x1="170" y1="152" x2="105" y2="158" stroke="#5fd68c" stroke-width="4" class="flow"/><line x1="170" y1="152" x2="235" y2="158" stroke="#5fd68c" stroke-width="4" class="flow"/><line x1="170" y1="98" x2="170" y2="152" stroke="#f2b84b" stroke-width="5"/></g>
+<text x="170" y="206" font-size="10" fill="#93a7b2" text-anchor="middle" id="drvCap">FWD — napęd na przód</text>
+</svg>
+<div class="pills" style="justify-content:center">
+<button class="pill on" data-drv="f">FWD (przód)</button>
+<button class="pill" data-drv="r">RWD (tył)</button>
+<button class="pill" data-drv="a">AWD (4x4)</button>
+</div>
+<p class="mu" id="drvTxt">FWD: silnik z przodu ciągnie przednie koła. Najtańszy i najpopularniejszy w małych autach. Na mokrym potrafi tracić przyczepność przy ostrym ruszaniu.</p>
+</div>
+
+<h3>Hamulce — jak auto się zatrzymuje</h3>
+<div class="figure">
+<svg id="brk" viewBox="0 0 340 170" role="img" aria-label="Tarcza hamulcowa z zaciskiem i klockami">
+<circle cx="120" cy="85" r="62" fill="#22323d" stroke="#3f515c"/>
+<g id="discSpin" style="transform-origin:120px 85px;transform-box:view-box">
+<circle cx="120" cy="85" r="50" fill="#7e8c96" stroke="#9fb0ba" stroke-width="2"/>
+<g fill="#5d6b75"><circle cx="120" cy="49" r="5"/><circle cx="147" cy="60" r="5"/><circle cx="157" cy="85" r="5"/><circle cx="147" cy="110" r="5"/><circle cx="120" cy="121" r="5"/><circle cx="93" cy="110" r="5"/><circle cx="83" cy="85" r="5"/><circle cx="93" cy="60" r="5"/></g>
+<circle cx="120" cy="85" r="18" fill="#3a4a55"/>
+</g>
+<g id="caliper"><rect x="176" y="52" width="26" height="66" rx="8" fill="#c1272d" stroke="#7d1a20"/>
+<rect id="padTop" x="166" y="58" width="14" height="24" rx="3" fill="#d9c9a0"/>
+<rect id="padBot" x="166" y="88" width="14" height="24" rx="3" fill="#d9c9a0"/></g>
+<rect x="212" y="78" width="14" height="6" fill="#93a7b2"/>
+<text x="290" y="60" font-size="10" fill="#93a7b2" text-anchor="middle">płyn</text>
+<text x="290" y="74" font-size="10" fill="#93a7b2" text-anchor="middle">hamulcowy</text>
+<text x="120" y="164" font-size="10" fill="#93a7b2" text-anchor="middle">tarcza obraca się razem z kołem</text>
+<g id="brkHeat" opacity="0"><circle cx="120" cy="85" r="52" fill="#ff5a1f" opacity=".45"/></g>
+</svg>
+<div style="text-align:center;margin-top:6px"><button class="btn" id="brkBtn">Naciśnij hamulec</button></div>
+<div class="figcap">Zacisk dociska klocki do tarczy. Tarcie zamienia ruch w ciepło — dlatego tarcza robi się gorąca.</div>
+</div>
+
+<h3>Zawieszenie — dlaczego nie podskakujemy na dziurach</h3>
+<div class="figure">
+<svg viewBox="0 0 340 170" role="img" aria-label="Koło przejeżdżające po nierówności, sprężyna i amortyzator">
+<line x1="10" y1="150" x2="330" y2="150" stroke="#5a6b75" stroke-width="3"/>
+<path d="M20 150 q40 -26 80 0 q40 24 80 0 q40 -22 80 0 q30 18 60 0" fill="none" stroke="#5a6b75" stroke-width="3"/>
+<rect x="150" y="34" width="140" height="26" rx="6" fill="#2b3d4a" stroke="#7fc4e0"/>
+<text x="220" y="52" font-size="10" fill="#cfe4ef" text-anchor="middle">nadwozie</text>
+<g class="wheelbump">
+<circle cx="120" cy="122" r="26" fill="#1c2730"/><circle cx="120" cy="122" r="12" fill="#9fb0ba"/>
+</g>
+<g class="springz">
+<path d="M120 96 L120 84 M112 84 h16 l-16 7 h16 l-16 7 h16 l-16 7 h16 l-16 7" fill="none" stroke="#f2b84b" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<rect x="116" y="58" width="8" height="26" rx="3" fill="#9fb0ba"/>
+<line x1="120" y1="84" x2="190" y2="60" stroke="#9fb0ba" stroke-width="4"/>
+<text x="248" y="120" font-size="10" fill="#93a7b2">sprężyna trzyma</text>
+<text x="248" y="134" font-size="10" fill="#93a7b2">ciężar, amortyzator</text>
+<text x="248" y="148" font-size="10" fill="#93a7b2">tłumi bujanie</text>
+</svg>
+<div class="figcap">Bez amortyzatora auto bujałoby się jak łódka — sprężyna oddałaby energię z powrotem.</div>
+</div>
+
+<h3>Układ chłodzenia — krążenie płynu</h3>
+<div class="figure">
+<svg viewBox="0 0 340 150" role="img" aria-label="Obieg płynu chłodniczego: silnik, chłodnica, pompa, termostat">
+<rect x="34" y="44" width="76" height="62" rx="6" fill="#3a4a55" stroke="#8b98a1"/>
+<text x="72" y="79" font-size="10" fill="#e6eef2" text-anchor="middle">SILNIK</text>
+<rect x="250" y="36" width="60" height="78" rx="5" fill="#22323d" stroke="#8b98a1"/>
+<g stroke="#4a5a66" stroke-width="2"><line x1="260" y1="46" x2="300" y2="46"/><line x1="260" y1="58" x2="300" y2="58"/><line x1="260" y1="70" x2="300" y2="70"/><line x1="260" y1="82" x2="300" y2="82"/><line x1="260" y1="94" x2="300" y2="94"/><line x1="260" y1="106" x2="300" y2="106"/></g>
+<text x="280" y="132" font-size="10" fill="#93a7b2" text-anchor="middle">chłodnica</text>
+<path d="M110 56 H250" stroke="#ff6b5e" stroke-width="6" fill="none" class="flow"/>
+<path d="M250 104 H110" stroke="#5cc8f0" stroke-width="6" fill="none" class="flow"/>
+<circle cx="180" cy="56" r="11" fill="#f2b84b" stroke="#a06b10"/>
+<text x="180" y="38" font-size="10" fill="#f2b84b" text-anchor="middle">termostat</text>
+<circle cx="196" cy="104" r="11" fill="#7fc4e0" stroke="#2b7fa0"/>
+<text x="196" y="132" font-size="10" fill="#7fc4e0" text-anchor="middle">pompa</text>
+<text x="168" y="148" font-size="9" fill="#5a6b75" text-anchor="middle">czerwony = gorący płyn, niebieski = schłodzony</text>
+</svg>
+<div class="figcap">Płyn krąży w obiegu zamkniętym. Termostat pilnuje, żeby silnik trzymał ok. 90°C — ani zimny, ani przegrzany.</div>
+</div>
+
+<h3>Wszystkie części — lista</h3>
+<input type="search" id="srch" placeholder="Szukaj części, np. olej, hamulce…">
+<div id="parts"></div>
+</section>
+
+<section id="t2">
+<h2>Turbo i nitro</h2>
+<p>Oba sposoby robią to samo: dają silnikowi więcej tlenu, więc może spalić więcej paliwa i wyprodukować więcej mocy. Różni je skąd ten tlen się bierze.</p>
+
+<div class="figure">
+<svg id="turboSvg" viewBox="0 0 360 190" role="img" aria-label="Przekrój turbosprężarki: turbina napędzana spalinami i sprężarka">
+<defs>
+<g id="blades">
+<g stroke="#dfe8ed" stroke-width="4" stroke-linecap="round">
+<line x1="0" y1="-20" x2="0" y2="-6"/><line x1="17" y1="-10" x2="5" y2="-3"/><line x1="-17" y1="-10" x2="-5" y2="-3"/>
+<line x1="17" y1="10" x2="5" y2="3"/><line x1="-17" y1="10" x2="-5" y2="3"/><line x1="0" y1="20" x2="0" y2="6"/>
+</g></g>
+</defs>
+<!-- gorąca strona -->
+<circle cx="96" cy="96" r="52" fill="#2a1a16" stroke="#a2603a" stroke-width="3"/>
+<circle cx="96" cy="96" r="40" fill="#3a251d"/>
+<g id="turbSpin" style="transform-origin:96px 96px;transform-box:view-box"><use href="#blades" x="96" y="96" fill="none"/></g>
+<circle cx="96" cy="96" r="6" fill="#c3cfd6"/>
+<!-- oś -->
+<rect x="132" y="90" width="100" height="12" rx="6" fill="#9fb0ba"/>
+<!-- zimna strona -->
+<circle cx="264" cy="96" r="44" fill="#12222c" stroke="#5cc8f0" stroke-width="3"/>
+<circle cx="264" cy="96" r="33" fill="#17303e"/>
+<g id="compSpin" style="transform-origin:264px 96px;transform-box:view-box"><use href="#blades" x="264" y="96" fill="none"/></g>
+<circle cx="264" cy="96" r="6" fill="#c3cfd6"/>
+<!-- spaliny -->
+<path d="M14 40 C40 40 52 70 60 82" stroke="#ff6b5e" stroke-width="9" fill="none" stroke-linecap="round"/>
+<path d="M14 40 C40 40 52 70 60 82" stroke="#ffb36b" stroke-width="3" fill="none" class="flow"/>
+<text x="12" y="28" font-size="10" fill="#ff6b5e">spaliny z silnika</text>
+<path d="M70 148 C60 160 46 166 24 166" stroke="#7d8a93" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="10" y="182" font-size="10" fill="#93a7b2">do wydechu</text>
+<!-- powietrze -->
+<path d="M264 20 v32" stroke="#5cc8f0" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="276" y="26" font-size="10" fill="#5cc8f0">powietrze</text>
+<path d="M308 96 h34" stroke="#5fd68c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<text x="316" y="82" font-size="10" fill="#5fd68c">do silnika</text>
+<text x="96" y="166" font-size="10" fill="#f2b84b" text-anchor="middle">turbina</text>
+<text x="264" y="166" font-size="10" fill="#7fc4e0" text-anchor="middle">sprężarka</text>
+</svg>
+<div class="figcap">Spaliny kręcą turbinę → ta samą osią kręci sprężarkę → sprężarka wpycha powietrze do silnika.</div>
+</div>
+
+<div class="card t"><h3 style="margin-top:0">Turbo (turbosprężarka)</h3>
+<p>To dwa wirniki na jednej osi. Gorące spaliny z wydechu kręcą pierwszy (turbinę). Drugi (sprężarka) siedzi po stronie dolotu i wpycha do silnika więcej powietrza, niż silnik zassałby sam. Napęd bierze więc „za darmo” z gazów, które i tak by uciekły.</p>
+<p><b>Intercooler</b> chłodzi sprężone powietrze (gorące ma mniej tlenu). <b>Wastegate</b> to zawór, który otwiera obejście turbiny, żeby ciśnienie doładowania nie urosło za bardzo. Ciśnienie mierzy się w barach, w typowych autach to ok. 0,5 do 1,5 bar. Syk po puszczeniu gazu to zawór nadmiarowy (blow-off).</p>
+<p><b>Turbodziura</b>: przy niskich obrotach jest mało spalin, turbina kręci się słabo i po wciśnięciu gazu auto reaguje z opóźnieniem. Producenci zwalczają to małymi turbinami, układem twin-scroll albo dwoma turbo. Dzięki turbo małe silniki (tzw. downsizing) mają moc dużych. Przesuń suwak obrotów:</p>
+<div class="row"><span>Obroty: <b id="rpmv">1000</b> obr/min</span></div>
+<input type="range" id="rpm" min="1000" max="6500" step="100" value="1000" aria-label="Obroty silnika">
+<div class="row"><span>Obroty turbiny</span><span id="tb1"></span></div><div class="gb"><i id="g1" style="background:var(--am)"></i></div>
+<div class="row"><span>Ciśnienie doładowania</span><span id="tb2"></span></div><div class="gb"><i id="g2" style="background:var(--am)"></i></div>
+<div class="row"><span>Moc bez turbo</span><span id="tb3"></span></div><div class="gb"><i id="g3" style="background:var(--mu)"></i></div>
+<div class="row"><span>Moc z turbo</span><span id="tb4"></span></div><div class="gb"><i id="g4" style="background:var(--ac)"></i></div>
+<p class="mu" id="tmsg"></p>
+<p class="mu">Wartości są uproszczone, tylko pokazują ideę. Dobra praktyka: po ostrej jeździe nie gaś od razu silnika, daj turbo ostygnąć i używaj dobrego oleju, bo turbina kręci się nawet 150 000 razy na minutę.</p>
+<p class="mu">Kompresor mechaniczny robi podobną robotę, ale kręci go pasek od silnika, a nie spaliny. Reaguje od razu, lecz zabiera trochę mocy.</p>
+</div>
+
+<div class="card n"><h3 style="margin-top:0">Nitro (podtlenek azotu, N₂O)</h3>
+<div class="figure" style="margin:10px 0;background:transparent;border:0;padding:0">
+<svg id="nosSvg" viewBox="0 0 360 150" role="img" aria-label="Butla z podtlenkiem azotu i przewód do silnika">
+<rect x="24" y="26" width="72" height="106" rx="22" fill="#17303e" stroke="#5cc8f0" stroke-width="2.5"/>
+<rect id="nlev" x="30" y="90" width="60" height="36" rx="14" fill="#3d9bd1" opacity=".85"/>
+<rect x="52" y="14" width="16" height="16" rx="3" fill="#9fb0ba"/>
+<circle cx="60" cy="12" r="7" fill="#c1272d"/>
+<text x="60" y="146" font-size="10" fill="#93a7b2" text-anchor="middle">butla N₂O</text>
+<path d="M68 26 C110 26 120 60 160 74" stroke="#5cc8f0" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M68 26 C110 26 120 60 160 74" stroke="#d6f2ff" stroke-width="2" fill="none" class="flow nosflow" opacity="0"/>
+<rect x="150" y="52" width="34" height="20" rx="4" fill="#c1272d"/>
+<text x="167" y="46" font-size="9" fill="#ff8a80" text-anchor="middle">elektrozawór</text>
+<rect x="186" y="48" width="120" height="72" rx="8" fill="#3a4a55" stroke="#8b98a1"/>
+<text x="246" y="90" font-size="10" fill="#e6eef2" text-anchor="middle">SILNIK</text>
+<path d="M206 74 h80" stroke="#5cc8f0" stroke-width="5" stroke-dasharray="4 6"/>
+<text x="320" y="120" font-size="10" fill="#93a7b2" text-anchor="end">dysza wtryskuje gaz do dolotu</text>
+</svg>
+</div>
+<p>Nitro to butla z gazem, który w gorącym silniku rozpada się i uwalnia tlen. Gaz wtryskuje się do dolotu razem z dodatkową porcją paliwa. Więcej tlenu i paliwa oznacza mocniejszy wybuch, zwykle +50 do +150 KM. Dodatkowo ciekły gaz paruje i chłodzi powietrze, a zimniejsze jest gęstsze.</p>
+<p>W układzie jest: butla, elektrozawór, dysze i przycisk. Zapas gazu starcza tylko na kilka do kilkunastu sekund, potem trzeba butlę napełnić. Źle dobrana dawka może zniszczyć tłoki i korbowody.</p>
+<p>Nitro nie jest paliwem i nie „wybucha samo”. Filmowe sceny z przyciskiem są przesadzone. Dragstery jeżdżą na nitrometanie, to zupełnie inna substancja o podobnej nazwie. W zwykłym aucie nitro to zmiana konstrukcyjna, więc na drogach publicznych sprawia problemy z przepisami, a używa się go głównie na torze.</p>
+<div class="row"><span>Gaz w butli</span><span id="nl"></span></div><div class="gb"><i id="ng" style="background:var(--ic)"></i></div>
+<div class="row"><span>Moc silnika</span><b id="nh">140 KM</b></div>
+<button class="btn pri" id="nbtn">Włącz nitro</button> <button class="btn" id="nref">Napełnij butlę</button>
+</div>
+
+<h3>Turbo kontra nitro</h3>
+<div class="wrap"><table>
+<tr><th></th><th>Turbo</th><th>Nitro</th></tr>
+<tr><td>Skąd tlen</td><td>Sprężone powietrze</td><td>Gaz z butli</td></tr>
+<tr><td>Kiedy działa</td><td>Cały czas</td><td>Na przycisk, chwilami</td></tr>
+<tr><td>Koszt</td><td>Wysoki zakup, potem tanio</td><td>Tani montaż, płacisz za każde napełnienie</td></tr>
+<tr><td>Ryzyko</td><td>Mniejsze, silnik jest do tego projektowany</td><td>Wyższe, łatwo przesadzić z dawką</td></tr>
+<tr><td>Gdzie spotkasz</td><td>Większość nowych aut</td><td>Auta wyścigowe i tuningowe</td></tr>
+</table></div>
+</section>
+<section id="t3">
+<h2>Quiz</h2>
+<p class="mu">Każda dobra odpowiedź to podwójne punkty do poziomu. Wynik: <b id="qs">0/10</b></p>
+<div id="quiz"></div>
+<button class="btn" id="qreset">Zacznij quiz od nowa</button>
+</section>
+
+<section id="t4">
+<h2>Słowniczek</h2>
+<div id="gl"></div>
+</section>
+
+<section id="t5">
+<h2>Garaż 3D</h2>
+<p>Dwa prawdziwe auta do obejrzenia ze wszystkich stron. <b>Przeciągnij palcem</b>, żeby obrócić, <b>uszczyknij dwoma palcami</b>, żeby przybliżyć. Kliknij dowolną część — auto podjedzie do niej, a niżej pojawi się wyjaśnienie, co to jest i jak działa.</p>
+<p class="mu">W Subaru możesz podnieść maskę i otworzyć drzwi. Przycisk <b>Ultra 3D</b> rozkłada całe auto na części (exploded view) — wtedy widać silnik, skrzynię, hamulce i wszystko, co normalnie jest schowane pod blachą.</p>
+
+<div class="figure" style="padding:8px">
+<div class="tb3d" role="tablist" aria-label="Wybór auta">
+<button class="pill on" data-car="porsche">Porsche 911 GT3 RS</button>
+<button class="pill" data-car="subaru">Subaru Impreza WRX</button>
+</div>
+<div class="stage">
+<canvas id="cv" aria-label="Interaktywny model 3D samochodu"></canvas>
+<div class="hud" id="hud">Porsche 911 GT3 RS</div>
+<div class="zoomhint">przeciągnij • uszczypnij • kliknij część</div>
+</div>
+<div class="tb3d">
+<button class="btn pri" id="bExplode">💥 Ultra 3D — rozłóż auto</button>
+<button class="btn" id="bHood" disabled>Podnieś maskę</button>
+<button class="btn" id="bDoor" disabled>Otwórz drzwi</button>
+<button class="btn" id="bReset">Reset</button>
+</div>
+<div class="pdat" id="pdat"><span class="mu">Kliknij dowolną część auta, żeby ją przybliżyć i przeczytać, do czego służy.</span></div>
+</div>
+
+<div class="card"><b>Jak oglądać model:</b> obracaj, żeby znaleźć ciekawą część, potem kliknij. Gdy auto jest rozłożone (Ultra 3D), każdy element odsuwa się od reszty — łatwiej dojrzeć, co gdzie leży. Strzałki na dole wracają do widoku całości.</div>
+</section>
+
+<section id="t6">
+<h2>Prawdziwy model 3D: Porsche 911 GT3 RS (992)</h2>
+<p>To już nie bryły — to <b>prawdziwy model glTF</b>: 903 tysiące trójkątów, 41 tekstur, osobne siatki dla każdej śrubki. Możesz go obracać, przybliżać i <b>kliknąć dowolną część</b>, żeby zobaczyć, jak się nazywa i do czego służy.</p>
+<p class="mu">Model wczyta się dopiero po kliknięciu — dzięki temu reszta strony (silnik, quiz, garaż) otwiera się natychmiast i nie pobiera 8,6 MB na zapas.</p>
+
+<div class="figure" style="padding:8px">
+<div class="stage">
+<canvas id="cvP" aria-label="Prawdziwy model 3D Porsche 911 GT3 RS"></canvas>
+<div class="hud" id="hudP">Porsche 911 GT3 RS — gotowy do wczytania</div>
+<div class="zoomhint">przeciągnij • uszczypnij • kliknij część</div>
+<div class="ovl" id="loadP">
+<button class="btn pri" id="bLoadP">Wczytaj model 3D (8,6 MB)</button>
+<div class="mu">Model leci z serwera strony. Na wolnym łączu potrwa to kilka sekund.</div>
+<div id="progWrap" style="display:none;width:70%;max-width:260px;margin-top:2px">
+<div class="bar" style="background:#1d3442;margin:0"><i id="progP" style="background:#7fc4e0"></i></div>
+<div id="pctP" style="font-size:12px;color:#9fd0e6;margin-top:5px">0%</div>
+</div>
+</div>
+</div>
+<div class="tb3d">
+<button class="btn on" id="bSpinP">⏸ Zatrzymaj obrót</button>
+<button class="btn" id="bResetP">Reset widoku</button>
+</div>
+<div class="pdat" id="pdatP"><span class="mu">Kliknij dowolną część auta — podświetli się i przeczytasz, co to jest.</span></div>
+</div>
+
+<div class="card"><b>Co warto kliknąć:</b> felgę i tarczę hamulcową (największe na świecie ceramiczne hamulce w 911), wielkie skrzydło z tyłu z systemem <b>DRS</b> jak w Formule 1, maskę przednią — w 911 silnik siedzi z tyłu, więc pod przednią pokrywą jest bagażnik i chłodnice, oraz fotele kubełkowe z pasami szelkowymi.</div>
+<p class="mu" style="font-size:12px">Model: <a href="https://sketchfab.com/3d-models/porsche-992-gt3-rs-2024-wwwvecarzcom-68672d105f2c4e3b8550a741e8836b0c" rel="noopener" target="_blank">vecarz</a> na podstawie pracy <a href="https://sketchfab.com/3d-models/992-92b889aca7964b268fb1c9669216c266" rel="noopener" target="_blank">MattDoesBlender</a>, licencja <b>CC BY-NC-SA 4.0</b> — użytek niekomercyjny, z podaniem autorów. Kompresja i uproszczenie siatki: gltf-transform + meshopt.</p>
+</section>
+</main>
+
+<nav class="nv" aria-label="Nawigacja">
+<button data-t="0" class="on">Silnik</button><button data-t="1">Części</button><button data-t="2">Turbo i nitro</button><button data-t="3">Quiz</button><button data-t="4">Słownik</button><button data-t="5">Garaż 3D</button><button data-t="6">Model glTF</button>
+</nav>
+
+<script>
+const $=(s,el=document)=>el.querySelector(s);
+const $$=(s,el=document)=>[...el.querySelectorAll(s)];
+let st={r:[],q:{},f:[]};
+try{const x=localStorage.getItem("autoguide");if(x)st=Object.assign(st,JSON.parse(x))}catch(e){}
+const save=()=>{try{localStorage.setItem("autoguide",JSON.stringify(st))}catch(e){}};
+
+/* ---------------- dane części ---------------- */
+const G=[
+["Silnik",[
+["Blok silnika","Metalowy korpus z cylindrami. Szkielet, w którym pracuje wszystko inne."],
+["Cylinder","Okrągły otwór w bloku, w którym porusza się tłok. Im więcej cylindrów, tym zwykle płynniej i mocniej pracuje silnik."],
+["Tłok","Metalowy „stempel” w cylindrze. Wybuch mieszanki spycha go w dół i stąd bierze się moc."],
+["Korbowód","Pręt łączący tłok z wałem korbowym."],
+["Wał korbowy","Zamienia ruch tłoków góra-dół na ruch obrotowy, który ostatecznie kręci kołami. Działa jak pedały w rowerze."],
+["Głowica i uszczelka","Pokrywa zamykająca cylindry od góry, mieści zawory i świece. Uszczelka pod nią to częsty powód drogich napraw (np. gdy płyn chłodniczy miesza się z olejem)."],
+["Zawory","Dolotowe wpuszczają powietrze, wydechowe wypuszczają spaliny. Otwierają się i zamykają tysiące razy na minutę."],
+["Wałek rozrządu","Wałek z krzywkami, który otwiera zawory dokładnie w odpowiednim momencie."],
+["Pasek lub łańcuch rozrządu","Łączy wał korbowy z wałkiem rozrządu, by tłoki i zawory pracowały zgrane. Zerwany pasek często niszczy silnik, więc wymienia się go wg zaleceń producenta."],
+["Świeca zapłonowa","W benzynie robi iskrę podpalającą mieszankę. Diesel ma świece żarowe, które tylko podgrzewają silnik przy zimnym starcie."],
+["Olej i pompa oleju","Olej smaruje, chłodzi i czyści silnik. Pompa rozprowadza go po całym silniku. Bez oleju silnik zaciera się w kilka minut."]]],
+["Paliwo, powietrze i wydech",[
+["Bak i pompa paliwa","Bak trzyma paliwo, a pompa tłoczy je pod ciśnieniem do silnika."],
+["Wtryskiwacze","Rozpylają paliwo w drobną mgiełkę, którą łatwo spalić."],
+["Filtr powietrza","Zatrzymuje kurz, żeby nie trafił do wnętrza silnika."],
+["Przepustnica","Klapa w dolocie, którą porusza pedał gazu. Im bardziej otwarta, tym więcej powietrza (a więc mocy)."],
+["Kolektor dolotowy","Rozprowadza powietrze do wszystkich cylindrów."],
+["Sonda lambda","Mierzy ilość tlenu w spalinach. Na tej podstawie komputer koryguje dawkę paliwa."],
+["Katalizator","Zamienia najbardziej trujące składniki spalin w mniej szkodliwe. Zawiera cenne metale, dlatego bywa kradziony."],
+["Filtr cząstek stałych (DPF)","W dieslach zatrzymuje sadzę. Wypala się ją podczas dłuższej jazdy, a krótkie trasy go zapychają."],
+["Tłumik","Wycisza huk spalin. Zbyt głośny wydech to często dziurawy lub wymieniony tłumik."]]],
+["Chłodzenie",[
+["Chłodnica i wentylator","Płyn oddaje ciepło powietrzu, a wentylator wspomaga to w korku."],
+["Pompa wody i płyn","Pompa wymusza obieg płynu po silniku. Płyn nie zamarza zimą i nie wrze latem."],
+["Termostat","Zawór, który trzyma silnik w idealnej temperaturze (ok. 90°C). Zimny silnik zużywa się szybciej, przegrzany może się zniszczyć."]]],
+["Napęd",[
+["Sprzęgło","Rozłącza silnik od skrzyni, żebyś mógł ruszyć i zmienić bieg. W automacie robi to za Ciebie komputer."],
+["Skrzynia biegów","Niski bieg daje dużo siły przy małej prędkości (ruszanie, górki). Wysoki daje prędkość i niższe spalanie."],
+["Wał napędowy i półosie","Przenoszą napęd ze skrzyni na koła."],
+["Dyferencjał","Pozwala kołom kręcić się z różną prędkością. Na zakręcie zewnętrzne koło przejeżdża dłuższą drogę."],
+["Rodzaje napędu","FWD: napęd na przód, najpopularniejszy. RWD: na tył, lubiany w sportowych autach. AWD (4x4): na wszystkie koła, daje przyczepność na śniegu i mokrym."]]],
+["Zawieszenie, hamulce i koła",[
+["Amortyzator i sprężyna","Sprężyna pochłania nierówności, a amortyzator tłumi jej bujanie. Bez niego auto skakałoby jak piłka."],
+["Wahacz i stabilizator","Wahacz łączy koło z nadwoziem. Stabilizator ogranicza przechyły w zakręcie."],
+["Tarcza, klocki i zacisk","Zacisk dociska klocki do obracającej się tarczy. Tarcie zamienia ruch w ciepło i auto zwalnia."],
+["Płyn hamulcowy i ABS","Płyn przenosi siłę z pedału do zacisków. ABS zapobiega blokowaniu kół przy mocnym hamowaniu, dzięki czemu można kierować."],
+["Układ kierowniczy","Przekładnia zamienia obrót kierownicy na skręt kół, a wspomaganie ułatwia kręcenie."],
+["Opony","Jedyny kontakt auta z drogą, powierzchnia wielkości Twojej dłoni na koło. Minimalny bieżnik w Polsce to 1,6 mm."]]],
+["Elektryka i komputer",[
+["Akumulator","Magazyn prądu, który uruchamia silnik i zasila elektronikę, gdy silnik nie pracuje."],
+["Alternator","Prądnica kręcona przez silnik. Ładuje akumulator i zasila auto w czasie jazdy."],
+["Rozrusznik","Silnik elektryczny, który kręci silnik spalinowy przy odpalaniu."],
+["ECU i gniazdo OBD-II","ECU to komputer sterujący silnikiem. Przez gniazdo OBD-II mechanik odczytuje z niego kody błędów, gdy świeci kontrolka."]]]
+];
+
+const parts=$("#parts");let allP=0;
+G.forEach((g,gi)=>{const d=document.createElement("div");d.className="grp";d.innerHTML="<h3>"+g[0]+"</h3>";
+g[1].forEach((p,pi)=>{allP++;const id=gi+"-"+pi;const e=document.createElement("details");e.dataset.id=id;
+e.innerHTML="<summary>"+p[0]+"</summary><p>"+p[1]+"</p>";
+if(st.r.includes(id))e.className="rd";
+e.addEventListener("toggle",()=>{if(e.open&&!st.r.includes(id)){st.r.push(id);e.className="rd";save();lvl()}});
+d.appendChild(e)});parts.appendChild(d)});
+$("#srch").addEventListener("input",e=>{const v=e.target.value.toLowerCase();
+$$("#parts .grp").forEach(g=>{let n=0;$$("details",g).forEach(d=>{const m=d.textContent.toLowerCase().includes(v);d.style.display=m?"":"none";if(m)n++});g.style.display=n?"":"none"})});
+
+/* ---------------- rysunek auta z numerami ---------------- */
+const SPOTS=[
+[283,118,0,0],[326,104,2,0],[198,110,1,0],[48,133,1,8],[148,116,3,1],
+[234,128,3,3],[95,133,4,2],[272,130,4,0],[258,102,5,0],[116,134,1,6]
+];
+const spotsG=$("#spots");
+SPOTS.forEach((s,i)=>{
+  const g=document.createElementNS("http://www.w3.org/2000/svg","g");
+  g.setAttribute("class","hot");
+  g.innerHTML='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="9"/><text x="'+s[0]+'" y="'+(s[1]+3.5)+'" text-anchor="middle">'+(i+1)+'</text>';
+  g.addEventListener("click",()=>{
+    const item=G[s[2]][1][s[3]];
+    $("#anatInfo").innerHTML="<h3>"+item[0]+"</h3><p>"+item[1]+"</p>";
+    $$("#spots .hot").forEach(h=>h.classList.remove("on"));g.classList.add("on");
+    const id=s[2]+"-"+s[3];
+    if(!st.r.includes(id)){st.r.push(id);save();lvl();
+      const det=document.querySelector('details[data-id="'+id+'"]');if(det){det.className="rd"}}
+  });
+  spotsG.appendChild(g);
+});
+
+/* ---------------- napęd FWD/RWD/AWD ---------------- */
+const DRV={
+ f:{cap:"FWD — napęd na przód",t:"FWD: silnik z przodu ciągnie przednie koła. Najtańszy i najpopularniejszy w małych autach. Na mokrym potrafi tracić przyczepność przy ostrym ruszaniu."},
+ r:{cap:"RWD — napęd na tył",t:"RWD: silnik z przodu (albo z tyłu, jak w Porsche) kręci tylne koła. Daje lepszy balans i frajdę z jazdy, ale na śniegu tył łatwiej ucieka."},
+ a:{cap:"AWD — napęd na cztery koła",t:"AWD: moc idzie na wszystkie koła przez dodatkowy dyferencjał i sprzęgło. Najlepsza trakcja na śniegu, mokrym i w zakrętach, ale więcej waży i pali."}
+};
+$$("[data-drv]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.drv;
+  $$("[data-drv]").forEach(x=>x.classList.toggle("on",x===b));
+  $("#drvF").style.display=(k==="f"||k==="a")?"":"none";
+  $("#drvR").style.display=(k==="r"||k==="a")?"":"none";
+  $("#drvShaft").style.display=(k==="r"||k==="a")?"":"none";
+  $("#drvCap").textContent=DRV[k].cap;$("#drvTxt").textContent=DRV[k].t;
+});
+
+/* ---------------- hamulce ---------------- */
+const brkBtn=$("#brkBtn");
+if(brkBtn){
+  brkBtn.onclick=()=>{
+    const svg=$("#brk"),t1=$("#padTop"),t2=$("#padBot"),h=$("#brkHeat"),spin=$("#discSpin");
+    svg.classList.add("braking");
+    t1.setAttribute("transform","translate(-7,0)");t2.setAttribute("transform","translate(-7,0)");
+    h.setAttribute("opacity",".85");spin.style.animationDuration="14s";
+    brkBtn.textContent="Hamowanie…";
+    clearTimeout(brkBtn._t);
+    brkBtn._t=setTimeout(()=>{
+      t1.removeAttribute("transform");t2.removeAttribute("transform");
+      h.setAttribute("opacity","0");spin.style.animationDuration="3s";
+      svg.classList.remove("braking");brkBtn.textContent="Naciśnij hamulec";
+    },1400);
+  };
+}
+
+/* ---------------- animacja silnika ---------------- */
+(function(){
+const svg=$("#engsvg");if(!svg)return;
+const pist=$("#pist"),rod=$("#rod"),cpin=$("#crankPin"),gas=$("#gas"),
+ spark=$("#spark"),spark2=$("#spark2"),vin=$("#vIn"),vex=$("#vEx"),
+ phaseTxt=$("#phaseTxt"),play=$("#engPlay");
+const R=35,L=120,CRANKY=231,CX=165;
+const S=[
+{n:"Suw 1: ssanie",d:"Tłok jedzie w dół, zawór dolotowy jest otwarty. Do cylindra wpada powietrze zmieszane z paliwem."},
+{n:"Suw 2: sprężanie",d:"Oba zawory są zamknięte, tłok jedzie w górę i mocno ściska mieszankę. Im mocniej ściśnięta, tym silniejszy będzie wybuch."},
+{n:"Suw 3: praca",d:"Świeca daje iskrę, mieszanka wybucha i spycha tłok w dół. Tylko ten suw daje moc, pozostałe trzy go przygotowują."},
+{n:"Suw 4: wydech",d:"Tłok jedzie w górę, zawór wydechowy jest otwarty i tłok wypycha spaliny do wydechu. Potem cykl zaczyna się od nowa."}];
+let ang=0,running=true,last=0;
+const pills=$("#pills");
+S.forEach((s,i)=>{const b=document.createElement("button");b.className="pill";b.textContent=i+1;b.setAttribute("aria-label",s.n);
+ b.onclick=()=>{running=false;ang=i*180+90;play.textContent="Odtwórz";syncPills(i);draw(ang)};pills.appendChild(b)});
+function syncPills(i){$$("#pills .pill").forEach((b,j)=>b.classList.toggle("on",j===i))}
+function pinY(a){const t=a*Math.PI/180;return CRANKY-(R*Math.cos(t)+Math.sqrt(L*L-Math.pow(R*Math.sin(t),2)))}
+function draw(a){
+  const base=((a%720)+720)%720, th=(base%360)*Math.PI/180;
+  const py=pinY(base), crown=py-15;
+  pist.setAttribute("transform","translate(0,"+(crown-61)+")");
+  const kx=CX+R*Math.sin(th), ky=CRANKY-R*Math.cos(th);
+  rod.setAttribute("x1",CX);rod.setAttribute("y1",py);
+  rod.setAttribute("x2",kx.toFixed(1));rod.setAttribute("y2",ky.toFixed(1));
+  cpin.setAttribute("cx",kx.toFixed(1));cpin.setAttribute("cy",ky.toFixed(1));
+  const gh=Math.max(1,crown-52);
+  gas.setAttribute("height",gh.toFixed(1));
+  let col="#5cc8f0",op=.35;
+  if(base<180){col="#5cc8f0";op=.28+.12*(base/180)}
+  else if(base<360){col="#9fc4d8";op=.5}
+  else if(base<540){col="#f2b84b";op=.55}
+  else {col="#8a99a3";op=.45}
+  gas.setAttribute("fill",col);gas.setAttribute("opacity",op);
+  const inLift=base<180?Math.sin(Math.PI*base/180):0;
+  const exLift=base>=540?Math.sin(Math.PI*(base-540)/180):0;
+  vin.setAttribute("transform","translate(0,"+(inLift*12).toFixed(1)+")");
+  vex.setAttribute("transform","translate(0,"+(exLift*12).toFixed(1)+")");
+  const flashing=(base>352&&base<382);
+  spark.setAttribute("opacity",flashing?".95":"0");
+  spark2.setAttribute("opacity",flashing?"1":"0");
+  const ph=base<180?0:base<360?1:base<540?2:3;
+  phaseTxt.textContent=S[ph].n;
+  $("#sn").textContent=S[ph].n;$("#sd").textContent=S[ph].d;
+  syncPills(ph);
+}
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!svg.isConnected||!$("#t0").classList.contains("on"))return;
+  const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  if(running){ang=(ang+dt*250)%720;draw(ang)}
+}
+play.onclick=()=>{running=!running;play.textContent=running?"Pauza":"Odtwórz"};
+requestAnimationFrame(loop);
+draw(0);
+})();
+
+/* ---------------- turbo ---------------- */
+const rpm=$("#rpm");
+function turbo(){const r=+rpm.value;const b=Math.min(1,Math.max(0,(r-1800)/1700));
+const na=r/6500*140,tu=na*(1+b*0.6);
+$("#rpmv").textContent=r;$("#tb1").textContent=Math.round(b*100)+"%";$("#g1").style.width=b*100+"%";
+$("#tb2").textContent=(b*1.0).toFixed(1)+" bar";$("#g2").style.width=b*100+"%";
+$("#tb3").textContent=Math.round(na)+" KM";$("#g3").style.width=na/230*100+"%";
+$("#tb4").textContent=Math.round(tu)+" KM";$("#g4").style.width=tu/230*100+"%";
+$("#tmsg").textContent=r<1800?"Poniżej ok. 1800 obr/min turbo jeszcze się nie rozkręciło. To właśnie turbodziura.":b<1?"Turbina nabiera obrotów, ciśnienie rośnie.":"Pełne doładowanie, silnik dostaje maksimum powietrza.";
+const ts=$("#turbSpin"),cs=$("#compSpin");
+if(ts)ts.style.animationDuration=(2.2-b*2.05).toFixed(2)+"s";
+if(cs)cs.style.animationDuration=(2.2-b*2.05).toFixed(2)+"s";
+if(r>3500)mark("t")}
+rpm.addEventListener("input",turbo);turbo();
+
+/* ---------------- nitro ---------------- */
+let nl=100,non=false,nt=null;
+function nitro(){$("#nl").textContent=Math.round(nl)+"%";$("#ng").style.width=nl+"%";$("#nh").textContent=(non?240:140)+" KM";
+ $("#nbtn").textContent=non?"Wyłącz nitro":"Włącz nitro";
+ const lev=$("#nlev");if(lev){const hh=nl/100*98;lev.setAttribute("height",hh.toFixed(1));lev.setAttribute("y",(132-hh).toFixed(1))}
+ const flow=$(".nosflow");if(flow)flow.style.opacity=non?"1":"0"}
+$("#nbtn").onclick=()=>{if(non){non=false;clearInterval(nt)}else if(nl>0){non=true;mark("n");nt=setInterval(()=>{nl-=1.3;if(nl<=0){nl=0;non=false;clearInterval(nt)}nitro()},100)}nitro()};
+$("#nref").onclick=()=>{nl=100;nitro()};nitro();
+
+/* ---------------- quiz ---------------- */
+const Q=[
+["Co robi tłok w silniku?",["Pompuje olej","Jest popychany przez wybuch i napędza wał korbowy","Chłodzi silnik","Filtruje powietrze"],1,"Wybuch mieszanki spycha tłok w dół, a wał korbowy zamienia to na obrót."],
+["Który suw faktycznie daje moc?",["Ssanie","Sprężanie","Praca","Wydech"],2,"Tylko w suwie pracy mieszanka się zapala i popycha tłok."],
+["Do czego służy intercooler?",["Chłodzi powietrze sprężone przez turbo","Chłodzi olej","Filtruje spaliny","Ładuje akumulator"],0,"Chłodne powietrze jest gęstsze, czyli ma więcej tlenu."],
+["Co napędza klasyczne turbo?",["Pasek od silnika","Silnik elektryczny","Spaliny","Pedał gazu"],2,"Gorące spaliny kręcą turbinę. Pasek napędza kompresor mechaniczny."],
+["Czym jest turbodziura?",["Dziurą w turbinie","Opóźnieniem reakcji turbo przy niskich obrotach","Wyciekiem oleju","Zbyt wysokim ciśnieniem"],1,"Przy małej ilości spalin turbina kręci się wolno i moc pojawia się z opóźnieniem."],
+["Dlaczego nitro dodaje mocy?",["Jest mocniejszym paliwem","Chłodzi tłumik","Dostarcza dodatkowy tlen, więc można spalić więcej paliwa","Zmniejsza ciężar auta"],2,"N₂O rozpada się w gorącym silniku i uwalnia tlen. Samo nie jest paliwem."],
+["Co się najczęściej stanie przy zerwaniu paska rozrządu?",["Nic","Zgaśnie radio","Zawory i tłoki mogą się zderzyć i zniszczyć silnik","Tylko spadnie moc"],2,"Bez rozrządu zawory przestają być zgrane z tłokami."],
+["Po co jest dyferencjał?",["Chłodzi skrzynię","Pozwala kołom kręcić się z różną prędkością na zakręcie","Wzmacnia hamulce","Wspomaga kierownicę"],1,"Zewnętrzne koło na łuku przejeżdża dłuższy dystans niż wewnętrzne."],
+["Co robi katalizator?",["Zwiększa moc","Zmniejsza toksyczność spalin","Oczyszcza olej","Wycisza silnik"],1,"Zamienia najtrujące składniki spalin w mniej szkodliwe."],
+["Dlaczego diesel nie ma świec zapłonowych?",["Pali się wolniej","Paliwo zapala się od mocnego sprężenia powietrza","Ma elektryczny rozrusznik","Używa nitro"],1,"Sprężone powietrze się rozgrzewa, a wtryśnięty olej napędowy zapala się sam."]];
+const qe=$("#quiz");
+function rq(){qe.innerHTML="";let c=0;Q.forEach((q,i)=>{const d=document.createElement("div");d.className="card q";d.innerHTML="<b>"+(i+1)+". "+q[0]+"</b>";
+const a=st.q[i];q[1].forEach((o,j)=>{const b=document.createElement("button");b.textContent=o;
+if(a!==undefined){b.disabled=true;if(j===q[2])b.className="ok";else if(j===a)b.className="bad"}
+b.onclick=()=>{st.q[i]=j;save();rq();lvl()};d.appendChild(b)});
+if(a!==undefined){if(a===q[2])c++;const x=document.createElement("div");x.className="ex";x.textContent=(a===q[2]?"Dobrze. ":"Nie tym razem. ")+q[3];d.appendChild(x)}
+qe.appendChild(d)});$("#qs").textContent=c+"/10"}
+$("#qreset").onclick=()=>{st.q={};save();rq();lvl()};
+
+/* ---------------- słowniczek ---------------- */
+const W=[["KM","Koń mechaniczny, jednostka mocy silnika."],["Nm","Niutonometr, jednostka momentu obrotowego (siły szarpnięcia)."],["Obr/min","Ile razy na minutę obraca się wał korbowy. Obrotomierz pokazuje to w tysiącach."],["Bar","Jednostka ciśnienia. Ciśnienie doładowania turbo to zwykle ok. 0,5 do 1,5 bar."],["Rozrząd","Mechanizm, który zgrywa pracę zaworów z ruchem tłoków."],["Mieszanka","Powietrze zmieszane z paliwem, które spala się w cylindrze."],["Kompresja","Jak mocno silnik ściska mieszankę przed zapłonem."],["Pojemność","Łączna objętość cylindrów, np. 2,0 l. Większa zwykle oznacza więcej mocy i spalania."],["Downsizing","Zmniejszanie silnika i dodanie turbo, aby oszczędzać paliwo bez utraty mocy."],["Wastegate","Zawór upustowy, który ogranicza ciśnienie doładowania."],["Blow-off","Zawór nadmiarowy, który wypuszcza nadmiar powietrza po puszczeniu gazu, stąd charakterystyczny syk."],["Boxer","Silnik z cylindrami leżącymi poziomo po obu stronach. Niski i dobrze wyważony."],["ECU","Komputer sterujący pracą silnika."],["OBD-II","Gniazdo diagnostyczne, przez które odczytuje się błędy auta."],["FWD / RWD / AWD","Napęd na przód, na tył i na wszystkie koła."],["Zacieranie","Zniszczenie silnika przez brak smarowania. Metal ociera się o metal i się zakleszcza."],["Nadwozie","Karoseria auta, np. sedan, hatchback, kombi, SUV."]];
+$("#gl").innerHTML=W.map(w=>"<div class=card><b>"+w[0]+"</b><br>"+w[1]+"</div>").join("");
+
+/* ---------------- poziom ---------------- */
+const LV=["Randomek","Pasażer","Kierowca","Mechanik-amator","Mechanik","Znawca aut"];
+function mark(k){if(!st.f.includes(k)){st.f.push(k);save();lvl()}}
+function lvl(){const c=Object.keys(st.q).filter(i=>st.q[i]===Q[i][2]).length;
+const tot=allP+20+2,sc=st.r.length+2*c+st.f.length,p=Math.min(1,sc/tot);
+const k=p>=0.97?5:p>=0.75?4:p>=0.5?3:p>=0.28?2:p>=0.08?1:0;
+$("#lvn").textContent=LV[k];$("#lvp").textContent=Math.round(p*100)+"%";$("#lvb").style.width=p*100+"%"}
+
+/* ---------------- nawigacja ---------------- */
+$$(".nv button").forEach(b=>b.onclick=()=>{$$(".nv button").forEach(x=>x.classList.toggle("on",x===b));
+$$("section").forEach(s=>s.classList.toggle("on",s.id==="t"+b.dataset.t));window.scrollTo(0,0)});
+rq();lvl();
+
+/* ==================================================================
+   GARAŻ 3D — mały własny renderer (bez bibliotek, działa offline)
+   ================================================================== */
+(function(){
+const cv=$("#cv");if(!cv)return;
+const ctx=cv.getContext("2d");
+let w=600,h=450,F=600;
+const cam={yaw:.72,pitch:.38,dist:6.8,gdist:6.8,t:[0,.62,0],gt:[0,.62,0]};
+let explode=0,exGoal=0,hoodT=0,hoodGoal=0,doorT=0,doorGoal=0;
+let sel=null,car="porsche",parts=[],idle=0,dragging=false;
+
+const clamp=(v,a,b)=>a<v?(v>b?b:v):a;
+const hypot=Math.hypot;
+function norm(a){const l=hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}
+function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
+function hexv(h){h=h.replace("#","");return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
+function rgba(c,f,a){return"rgba("+clamp(Math.round(c[0]*f),0,255)+","+clamp(Math.round(c[1]*f),0,255)+","+clamp(Math.round(c[2]*f),0,255)+","+a+")"}
+const LIGHT=norm([-.42,.86,.32]);
+const LIGHT2=norm([.55,.45,-.6]);
+
+function rotM(r){
+  const ax=r[0]*Math.PI/180,ay=r[1]*Math.PI/180,az=r[2]*Math.PI/180;
+  const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay),cz=Math.cos(az),sz=Math.sin(az);
+  const A=[[cz,-sz,0],[sz,cz,0],[0,0,1]],B=[[cy,0,sy],[0,1,0],[-sy,0,cy]],C=[[1,0,0],[0,cx,-sx],[0,sx,cx]];
+  const m=(X,Y)=>X.map(row=>[0,1,2].map(j=>row[0]*Y[0][j]+row[1]*Y[1][j]+row[2]*Y[2][j]));
+  return m(m(A,B),C);
+}
+function ap(m,v){return[m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]]}
+
+function makeGeo(p){
+  let verts=[],faces=[];
+  if(p.cyl){
+    const seg=16,r=p.s[0]/2,hh=p.s[1]/2,ax=p.axis||"y";
+    for(let ring=0;ring<2;ring++){const off=ring?hh:-hh;
+      for(let i=0;i<seg;i++){const t=i/seg*Math.PI*2,c=Math.cos(t)*r,s=Math.sin(t)*r;
+        if(ax==="x")verts.push([off,c,s]);else if(ax==="z")verts.push([c,s,off]);else verts.push([c,off,s]);}}
+    for(let i=0;i<seg;i++){const j=(i+1)%seg;faces.push([i,j,seg+j,seg+i]);}
+    const cap1=[],cap0=[];
+    for(let i=0;i<seg;i++){cap1.push(seg+i);cap0.push(seg-1-i);}
+    faces.push(cap1);faces.push(cap0);
+  }else{
+    const x=p.s[0]/2,y=p.s[1]/2,z=p.s[2]/2;
+    verts=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
+    faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
+  }
+  const M=rotM(p.r||[0,0,0]);
+  const base=verts.map(v=>{const q=ap(M,v);return[q[0]+p.p[0],q[1]+p.p[1],q[2]+p.p[2]]});
+  return{base,faces};
+}
+
+function rotAbout(v,piv,axis,a){
+  const x=v[0]-piv[0],y=v[1]-piv[1],z=v[2]-piv[2],s=Math.sin(a),c=Math.cos(a);
+  if(axis==="x")return[piv[0]+x,piv[1]+y*c-z*s,piv[2]+y*s+z*c];
+  if(axis==="y")return[piv[0]+x*c+z*s,piv[1]+y,piv[2]-x*s+z*c];
+  return[piv[0]+x*c-y*s,piv[1]+x*s+y*c,piv[2]+z];
+}
+function buildVerts(p){
+  const hT=p.anim==="hood"?hoodT:p.anim==="door"?doorT:0;
+  const out=new Array(p.geo.base.length);
+  for(let i=0;i<out.length;i++){
+    const b=p.geo.base[i];
+    let v=[b[0]+p.x[0]*explode,b[1]+p.x[1]*explode,b[2]+p.x[2]*explode];
+    if(hT>.001&&p.hinge)v=rotAbout(v,p.hinge.piv,p.hinge.axis,p.hinge.ang*hT);
+    out[i]=v;
+  }
+  return out;
+}
+function toCam(p){
+  const vx=p[0]-cam.t[0],vy=p[1]-cam.t[1],vz=p[2]-cam.t[2];
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);
+  const x=vx*cy-vz*sy,z1=vx*sy+vz*cy;
+  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+  return[x,vy*cp-z1*sp,vy*sp+z1*cp];
+}
+function fromCam(c){
+  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
+  const y=c[1]*cp+c[2]*sp,z=-c[1]*sp+c[2]*cp;
+  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);
+  return[c[0]*cy+z*sy,y,-c[0]*sy+z*cy];
+}
+function project(p){const c=toCam(p),d=cam.dist-c[2],f=F/Math.max(d,.08);return{x:w/2+c[0]*f,y:h/2-c[1]*f,d}}
+
+/* ---------- auta ---------- */
+function A(list,n,c,p,s,o){
+  o=o||{};
+  const q={n,c,p,s,r:o.r||[0,0,0],x:o.x||[0,0,0]};
+  q.rgb=hexv(c);q.a=o.a||1;q.i=o.i||null;q.pick=!!o.i;
+  if(o.cyl){q.cyl=1;q.axis=o.axis||"y"}
+  if(o.hinge)q.hinge=o.hinge;
+  if(o.anim)q.anim=o.anim;
+  q.geo=makeGeo(q);
+  list.push(q);return q;
+}
+const GLASS="#9fcfe4";
+
+function porsche(){
+  const L=[];
+  const gold="#d4ac2c",blk="#1b232a",silver="#bcc7ce",dark="#42525c",red="#c9303a";
+  A(L,"Nadwozie",red,[0,.50,0],[1.74,.34,4.16],{x:[0,2.0,0],
+    i:["Karoseria z aluminium i stali. W 911 silnik siedzi z tyłu, a bagażnik z przodu.","Nadwozie to nie tylko wygląd: sztywna konstrukcja przenosi siły z zawieszenia i chroni w wypadku. Strefy zgniotu mają się odkształcić, żeby nie zrobił tego przedział pasażerski."]});
+  A(L,"Błotnik przedni",red,[0,.75,1.55],[1.66,.20,1.05],{x:[0,1.2,2.1]});
+  A(L,"Bok nadwozia",red,[-.79,.82,-.15],[.26,.42,3.3],{x:[-1.7,1.1,.2]});
+  A(L,"Bok nadwozia",red,[.79,.82,-.15],[.26,.42,3.3],{x:[1.7,1.1,.2]});
+  A(L,"Tylne błotniki",red,[-.77,.86,-1.25],[.34,.28,1.75],{x:[-1.6,1.4,-1.0]});
+  A(L,"Tylne błotniki",red,[.77,.86,-1.25],[.34,.28,1.75],{x:[1.6,1.4,-1.0]});
+  A(L,"Pokrywa przednia",red,[0,.85,1.6],[1.48,.07,1.0],{x:[0,2.1,1.8]});
+  A(L,"Pokrywa silnika",red,[0,1.00,-1.62],[1.35,.08,.95],{x:[0,2.2,-1.9],
+    i:["Pokrywa komory silnika (911 ma silnik z tyłu, pod tą klapą).","Po otwarciu widać płaski silnik bokser, filtr powietrza i układ wydechowy. Woda chłodząca i olej mają osobne chłodnice z przodu auta."]});
+  A(L,"Dach",red,[0,1.22,-.42],[1.34,.08,1.5],{x:[0,2.6,0]});
+  A(L,"Przednia szyba",GLASS,[0,1.03,.42],[1.32,.54,.05],{r:[-38,0,0],a:.5,x:[0,2.3,1.6]});
+  A(L,"Tylna szyba",GLASS,[0,1.03,-1.18],[1.28,.46,.05],{r:[42,0,0],a:.5,x:[0,2.3,-1.7]});
+  A(L,"Szyba boczna",GLASS,[-.68,1.10,-.3],[.04,.15,1.5],{a:.45,x:[-2.0,1.9,0]});
+  A(L,"Szyba boczna",GLASS,[.68,1.10,-.3],[.04,.15,1.5],{a:.45,x:[2.0,1.9,0]});
+  A(L,"Zderzak przedni",red,[0,.56,2.0],[1.72,.40,.30],{x:[0,.8,2.9]});
+  A(L,"Splitter",blk,[0,.34,2.12],[1.8,.05,.34],{x:[0,.35,3.4]});
+  A(L,"Zderzak tylny",red,[0,.52,-2.06],[1.74,.36,.28],{x:[0,.8,-2.9]});
+  A(L,"Dyfuzor",blk,[0,.34,-2.12],[1.5,.13,.22],{x:[0,.35,-3.4]});
+  A(L,"Progi",blk,[-.88,.35,0],[.08,.12,2.3],{x:[-2.2,.5,0]});
+  A(L,"Progi",blk,[.88,.35,0],[.08,.12,2.3],{x:[2.2,.5,0]});
+  A(L,"Lusterko",red,[-.93,.98,.72],[.2,.07,.11],{x:[-2.6,1.8,.5]});
+  A(L,"Lusterko",red,[.93,.98,.72],[.2,.07,.11],{x:[2.6,1.8,.5]});
+  A(L,"Reflektor",silver,[-.56,.80,2.05],[.34,.12],{cyl:1,axis:"z",x:[-.7,1.3,1.0]});
+  A(L,"Reflektor",silver,[.56,.80,2.05],[.34,.12],{cyl:1,axis:"z",x:[.7,1.3,1.0]});
+  A(L,"Lampa tylna",blk,[0,.93,-2.1],[1.55,.09,.05],{x:[0,1.5,-1.6]});
+  /* skrzydło */
+  A(L,"Skrzydło tylne",blk,[0,1.32,-1.96],[1.72,.06,.52],{x:[0,1.9,-2.4],
+    i:["Duże skrzydło GT3 RS, zamocowane „swan neck” — od góry, nie od dołu.","Powietrze nad autem pędzi szybciej, więc ma niższe ciśnienie. Skrzydło zawraca strumień do góry i dociska auto do asfaltu. Przy dużej prędkości daje setki kilogramów docisku, dzięki czemu zakręty można brać szybciej."]});
+  A(L,"Wspornik skrzydła",blk,[-.50,1.15,-1.96],[.09,.34,.14],{x:[-.8,2.2,-1.4]});
+  A(L,"Wspornik skrzydła",blk,[.50,1.15,-1.96],[.09,.34,.14],{x:[.8,2.2,-1.4]});
+  /* koła */
+  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach((k,i)=>{
+    const sx=k[0],z=k[1]*1.28;
+    A(L,"Opona","#2b333a",[sx*.92,.36,z],[.72,.32],{cyl:1,axis:"x",x:[sx*1.5,.35,z*.9],
+      i:i===0?["Opony i felgi. Tył jest szerszy od przodu, żeby przenieść moc.","Opona to jedyny kontakt auta z drogą — całe przyspieszanie, hamowanie i skręcanie przechodzi przez cztery plamy wielkości dłoni. Miękka mieszanka lepi się mocniej, ale szybciej się zużywa."]:null});
+    A(L,"Felga",gold,[sx*.93,.36,z],[.50,.24],{cyl:1,axis:"x",x:[sx*1.6,.35,z*.9]});
+    A(L,"Tarcza hamulcowa",silver,[sx*.70,.36,z],[.42,.06],{cyl:1,axis:"x",x:[sx*1.9,.2,z*.95],
+      i:i===0?["Tarcza hamulcowa. W GT3 RS ceramiczno-węglowa (PCCB).","Zacisk dociska klocki do tarczy, która obraca się z kołem. Tarcie zamienia energię ruchu w ciepło. Tarcze ceramiczne są lżejsze i nie mdleją po kilku ostrych hamowaniach."]:null});
+    A(L,"Zacisk",red,[sx*.66,.50,z],[.10,.17,.10],{x:[sx*1.9,.3,z*.95]});
+    A(L,"Amortyzator",silver,[sx*.64,.62,z],[.11,.5,.11],{x:[sx*1.1,-.2,z*.95]});
+  });
+  /* mechanika */
+  A(L,"Silnik bokser",dark,[0,.45,-1.45],[.98,.34,.74],{x:[0,-.3,-1.2],
+    i:["Silnik typu bokser: 6 cylindrów leży poziomo naprzeciw siebie, po trzy na stronę. Napędza tylne koła.","Cylindry „biją się” na boki, więc silnik jest niski, a środek ciężkości auta bardzo nisko. Tylne położenie daje świetną trakcję przy przyspieszaniu, ale w zakręcie tył jest cięższy — dlatego 911 ma szerokie tylne opony i dużo elektroniki, która go pilnuje."]});
+  A(L,"Skrzynia biegów",dark,[0,.43,-.72],[.52,.32,.5],{x:[0,-.3,-.3],
+    i:["Przekładnia — w 911 zwykle PDK (dwusprzęgłowa) albo manualna.","Zmienia obroty silnika na obroty kół. Dwusprzęgłowa ma dwa sprzęgła: jedno dla biegów parzystych, drugie dla nieparzystych, więc kolejny bieg jest już przygotowany i zmiana trwa milisekundy, bez przerwy w ciągu mocy."]});
+  A(L,"Bak paliwa",gold,[0,.52,.35],[1.0,.22,.66],{x:[0,-.8,.9],
+    i:["Zbiornik paliwa, u 911 z przodu, przed przednią osią.","Pompa tłoczy paliwo pod ciśnieniem do wtryskiwaczy. Umieszczenie baku z przodu i silnika z tyłu daje autu korzystny rozkład masy — blisko 50 na 50."]});
+  A(L,"Chłodnica",dark,[0,.62,1.98],[1.15,.44,.08],{x:[0,-.2,1.5],
+    i:["Chłodnice: wody, oleju i powietrza doładowującego — wszystkie z przodu.","Silnik jest z tyłu, ale chłodnice muszą stać tam, gdzie jest najwięcej powietrza. Płyn wędruje długimi przewodami przez całe auto, dlatego 911 ma ich aż kilka i duże wentylatory."]});
+  A(L,"Wydech",silver,[-.26,.30,-1.9],[.12,.9],{cyl:1,axis:"z",x:[-.4,-.7,-1.2],
+    i:["Układ wydechowy: kolektory, katalizatory, tłumiki i końcówki.","Spaliny opuszczają silnik, przechodzą przez katalizator (oczyszcza je) i tłumik (wycisza). W sportowych autach klapy w tłumiku otwierają się przy ostrym gazie, żeby było głośniej i lżej."]});
+  A(L,"Wydech",silver,[.26,.30,-1.9],[.12,.9],{cyl:1,axis:"z",x:[.4,-.7,-1.2]});
+  A(L,"Fotel",blk,[-.33,.87,-.05],[.42,.46,.54],{x:[-.2,.5,.5]});
+  A(L,"Fotel",blk,[.33,.87,-.05],[.42,.46,.54],{x:[.2,.5,.5]});
+  A(L,"Kierownica",blk,[-.34,.97,.55],[.34,.05],{cyl:1,axis:"z",r:[-25,0,0],x:[-.5,.7,.7],
+    i:["Kierownica i przekładnia kierownicza.","Obrót kierownicy przesuwa drążki, a te skręcają przednie koła. Wspomaganie elektryczne zmniejsza siłę potrzebną do kręcenia i pozwala zmieniać „ciężar” kierownicy w zależności od trybu jazdy."]});
+  A(L,"Akumulator",blk,[.55,.57,1.3],[.24,.18,.22],{x:[.5,-.4,1.0]});
+  A(L,"Komputer ECU",blk,[-.55,.62,-.95],[.2,.08,.22],{x:[-.5,-.2,-.4]});
+  return L;
+}
+
+function subaru(){
+  const L=[];
+  const blue="#3b74e0",blk="#1b232a",gold="#d4ac2c",silver="#bcc7ce",dark="#42525c",red="#c1272d";
+  A(L,"Nadwozie",blue,[0,.56,-.1],[1.66,.36,4.0],{x:[0,2.0,0],
+    i:["Karoseria Subaru Impreza WRX — czterodrzwiowy sedan z napędem na cztery koła.","Nadwozie przenosi siły z zawieszenia i chroni w wypadku. W Imprezie jest sztywniejsze niż w zwykłym aucie, bo napęd 4x4 i turbo generują duże obciążenia."]});
+  A(L,"Bok nadwozia",blue,[-.77,.86,-1.05],[.26,.30,1.95],{x:[-.7,2.0,0]});
+  A(L,"Bok nadwozia",blue,[.77,.86,-1.05],[.26,.30,1.95],{x:[.7,2.0,0]});
+  A(L,"Błotnik przedni",blue,[-.77,.96,1.35],[.20,.34,1.3],{x:[-.7,2.0,.6]});
+  A(L,"Błotnik przedni",blue,[.77,.96,1.35],[.20,.34,1.3],{x:[.7,2.0,.6]});
+  A(L,"Maska",blue,[0,1.02,1.3],[1.5,.07,1.4],{x:[0,2.6,1.0],hinge:{axis:"x",piv:[0,1.02,.6],ang:-1.05},
+    i:["Maska — pokrywa komory silnika. Otwiera się od strony chłodnicy, zawiasy są przy szybie.","Pod nią leży silnik bokser, turbosprężarka i intercooler. Kliknij „Podnieś maskę” na dole, żeby zobaczyć, co jest w środku."]});
+  A(L,"Zderzak przedni",blue,[0,.62,2.0],[1.6,.5,.28],{x:[0,1.6,1.1]});
+  A(L,"Atrapa",blk,[0,.78,2.14],[.8,.2,.04],{x:[0,1.6,1.6]});
+  A(L,"Dach",blue,[0,1.33,-.5],[1.42,.07,1.6],{x:[0,2.9,0]});
+  A(L,"Przednia szyba",GLASS,[0,1.09,.44],[1.3,.5,.05],{r:[-34,0,0],a:.5,x:[0,2.9,.5]});
+  A(L,"Tylna szyba",GLASS,[0,1.1,-1.46],[1.28,.42,.05],{r:[30,0,0],a:.5,x:[0,2.9,-.7]});
+  A(L,"Szyba boczna",GLASS,[-.70,1.13,-1.05],[.04,.26,.8],{a:.45,x:[-.7,2.9,-.4]});
+  A(L,"Szyba boczna",GLASS,[.70,1.13,-1.05],[.04,.26,.8],{a:.45,x:[.7,2.9,-.4]});
+  A(L,"Drzwi",blue,[-.86,.85,.1],[.06,.46,1.4],{x:[-.9,.3,.2],anim:"door",hinge:{axis:"y",piv:[-.86,.85,.8],ang:1.08},
+    i:["Drzwi z belką ochronną w środku.","Belka w drzwiach przenosi siłę uderzenia z boku na resztę nadwozia. Szyba jest hartowana — rozpada się w drobne kawałki, a nie w ostre odłamki. Uchwyt zwalnia zamek, który normalnie trzyma drzwi w trzech punktach."]});
+  A(L,"Drzwi",blue,[.86,.85,.1],[.06,.46,1.4],{x:[.9,.3,.2],anim:"door",hinge:{axis:"y",piv:[.86,.85,.8],ang:-1.08}});
+  A(L,"Szyba w drzwiach",GLASS,[-.86,1.14,.02],[.04,.24,1.28],{a:.42,anim:"door",hinge:{axis:"y",piv:[-.86,.85,.8],ang:1.08},x:[-.9,.3,.2]});
+  A(L,"Szyba w drzwiach",GLASS,[.86,1.14,.02],[.04,.24,1.28],{a:.42,anim:"door",hinge:{axis:"y",piv:[.86,.85,.8],ang:-1.08},x:[.9,.3,.2]});
+  A(L,"Pokrywa bagażnika",blue,[0,1.02,-1.95],[1.4,.07,.55],{x:[0,2.2,-1.1]});
+  A(L,"Zderzak tylny",blue,[0,.63,-2.06],[1.6,.46,.26],{x:[0,1.6,-1.1]});
+  A(L,"Spojler",blk,[0,1.19,-1.9],[1.35,.05,.3],{x:[0,2.4,-1.4]});
+  A(L,"Lusterko",blue,[-.92,1.02,.62],[.2,.07,.11],{x:[-1.2,1.3,.2]});
+  A(L,"Lusterko",blue,[.92,1.02,.62],[.2,.07,.11],{x:[1.2,1.3,.2]});
+  A(L,"Reflektor",silver,[-.55,.9,1.97],[.38,.15,.06],{x:[-.7,1.3,1.0]});
+  A(L,"Reflektor",silver,[.55,.9,1.97],[.38,.15,.06],{x:[.7,1.3,1.0]});
+  A(L,"Lampa tylna",red,[-.58,.98,-2.08],[.36,.17,.05],{x:[-.6,1.5,-1.4]});
+  A(L,"Lampa tylna",red,[.58,.98,-2.08],[.36,.17,.05],{x:[.6,1.5,-1.4]});
+  /* koła */
+  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach((k,i)=>{
+    const sx=k[0],z=k[1]*1.28;
+    A(L,"Opona","#2b333a",[sx*.87,.36,z],[.72,.32],{cyl:1,axis:"x",x:[sx*1.5,.35,z*.9],
+      i:i===0?["Opony i felgi (klasyczny złoty kolor felg Subaru).","Opona to jedyny kontakt auta z drogą — całe przyspieszanie, hamowanie i skręcanie przechodzi przez cztery plamy wielkości dłoni. Zimą liczy się mieszanka i bieżnik, nie szerokość."]:null});
+    A(L,"Felga",gold,[sx*.88,.36,z],[.50,.24],{cyl:1,axis:"x",x:[sx*1.6,.35,z*.9]});
+    A(L,"Tarcza hamulcowa",silver,[sx*.69,.36,z],[.40,.06],{cyl:1,axis:"x",x:[sx*1.9,.2,z*.95],
+      i:i===0?["Tarcza hamulcowa i zacisk.","Zacisk dociska klocki do tarczy obracającej się z kołem. Tarcie zamienia energię ruchu w ciepło — dlatego po ostrej jeździe tarcze parzą. ABS przerywa hamowanie pulsacyjnie, żeby koła się nie zablokowały."]:null});
+    A(L,"Zacisk",red,[sx*.65,.49,z],[.10,.16,.10],{x:[sx*1.9,.3,z*.95]});
+    A(L,"Amortyzator",silver,[sx*.63,.62,z],[.11,.5,.11],{x:[sx*1.1,-.2,z*.95]});
+  });
+  /* mechanika pod maską */
+  A(L,"Silnik bokser turbo",dark,[0,.70,1.28],[.96,.36,.56],{x:[0,-.4,.6],
+    i:["Silnik bokser 2.0 turbo: 4 cylindry leżą poziomo, po dwa na stronę.","Boxer jest krótki i niski, więc pasuje przed przednią osią i nie podnosi maski. Dzięki temu auto ma niski środek ciężkości i lepszy balans niż typowy samochód z silnikiem rzędowym."]});
+  A(L,"Intercooler",silver,[0,.95,1.08],[.82,.10,.46],{x:[0,.9,.2],
+    i:["Intercooler top-mount — chłodnica powietrza doładowanego na górze silnika.","Turbo spręża powietrze, ale przy sprężaniu się ono grzeje. Ciepłe powietrze ma mniej tlenu, więc traci się część zysku. Intercooler schładza je powietrzem z zewnątrz (w Subaru przez wlot w masce)."]});
+  A(L,"Turbo",silver,[-.60,.82,1.08],[.26,.26,.26],{x:[-.8,.3,.3],
+    i:["Turbosprężarka. Spaliny kręcą turbinę, a ta przez wspólną oś sprężarkę.","Sprężarka wpycha do silnika więcej powietrza, więc można spalić więcej paliwa i mieć więcej mocy z małego silnika. Turbodziura to chwila, zanim spaliny rozkręcą turbinę."]});
+  A(L,"Chłodnica",dark,[0,.66,1.92],[1.1,.44,.08],{x:[0,-.2,1.5],
+    i:["Chłodnica wody i wentylator.","Płyn odbiera ciepło z silnika i oddaje je powietrzu przepływającemu przez chłodnicę. Wentylator włącza się w korku, gdy auto stoi i nie ma naturalnego nadmuchu. Termostat pilnuje temperatury ok. 90°C."]});
+  A(L,"Akumulator",blk,[.58,.88,1.62],[.24,.18,.2],{x:[.6,.8,.9],
+    i:["Akumulator 12 V.","Magazyn prądu: uruchamia rozrusznik i zasila elektronikę, gdy silnik nie pracuje. Alternator ładuje go w czasie jazdy. W nowych autach jest też układ odzyskiwania energii z hamowania."]});
+  A(L,"Wydech",silver,[0,.30,-1.5],[.12,1.1],{cyl:1,axis:"z",x:[0,-.7,-1.0],
+    i:["Wydech z katalizatorem i tłumikiem.","Spaliny przechodzą przez katalizator, który zamienia trujące składniki w mniej szkodliwe, potem przez tłumik, który wycisza pulsacje. W turbo auto kolektor wydechowy idzie najpierw do turbiny."]});
+  A(L,"Bak paliwa",gold,[0,.58,-1.35],[1.0,.24,.7],{x:[0,-.8,-.7],
+    i:["Zbiornik paliwa, pod tylną kanapą.","Pompa w baku tłoczy paliwo do silnika. W napędzie AWD obok baku biegnie wał napędowy na tylną oś — dlatego bak bywa dzielony na dwie komory."]});
+  A(L,"Fotel",blk,[-.33,.9,-.25],[.42,.48,.52],{x:[-.2,.5,.3]});
+  A(L,"Fotel",blk,[.33,.9,-.25],[.42,.48,.52],{x:[.2,.5,.3]});
+  A(L,"Kierownica",blk,[-.34,1.0,.45],[.34,.05],{cyl:1,axis:"z",r:[-25,0,0],x:[-.5,.8,.7]});
+  return L;
+}
+
+/* ---------- interakcja ---------- */
+const camPos=()=>[cam.t[0]+fromCam([0,0,cam.dist])[0],cam.t[1]+fromCam([0,0,cam.dist])[1],cam.t[2]+fromCam([0,0,cam.dist])[2]];
+function ray(px,py){
+  const o=camPos();
+  const off=fromCam([(px-w/2)*cam.dist/F,-(py-h/2)*cam.dist/F,0]);
+  const p1=[cam.t[0]+off[0],cam.t[1]+off[1],cam.t[2]+off[2]];
+  return[o,norm([p1[0]-o[0],p1[1]-o[1],p1[2]-o[2]])];
+}
+function rayBox(o,d,mn,mx){
+  let t0=0,t1=1e9;
+  for(let i=0;i<3;i++){
+    if(Math.abs(d[i])<1e-7){if(o[i]<mn[i]||o[i]>mx[i])return null;continue}
+    let a=(mn[i]-o[i])/d[i],b=(mx[i]-o[i])/d[i];
+    if(a>b){const t=a;a=b;b=t}
+    if(a>t0)t0=a;if(b<t1)t1=b;
+    if(t0>t1)return null;
+  }
+  return t0;
+}
+function pick(px,py){
+  const[o,d]=ray(px,py);let best=null,bt=1e9;
+  for(const p of parts){if(!p.pick)continue;
+    const V=buildVerts(p);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+    for(const v of V){for(let i=0;i<3;i++){if(v[i]<mn[i])mn[i]=v[i];if(v[i]>mx[i])mx[i]=v[i]}}
+    const t=rayBox(o,d,mn,mx);
+    if(t!==null&&t>0&&t<bt){bt=t;best=p}
+  }
+  return best;
+}
+function showInfo(p){
+  const info=$("#pdat");
+  if(!p){info.innerHTML='<span class="mu">Kliknij dowolną część auta, żeby ją przybliżyć i przeczytać, do czego służy.</span>';return}
+  info.innerHTML='<button class="close" aria-label="Zamknij">×</button><h3>'+p.n+"</h3><p><b>Co to jest:</b> "+p.i[0]+"</p><p><b>Jak działa:</b> "+p.i[1]+"</p>";
+  const b=info.querySelector(".close");if(b)b.onclick=()=>reset();
+}
+function focus(p){
+  sel=p;
+  const V=buildVerts(p);let c=[0,0,0];
+  for(const v of V){c[0]+=v[0];c[1]+=v[1];c[2]+=v[2]}
+  c=c.map(x=>x/V.length);
+  cam.gt=c;
+  const m=Math.max(p.s[0],p.s[1],p.s[2]||0);
+  cam.gdist=clamp(m*1.9+.9,1.2,9);
+  hoodGoal=p.anim==="hood"?0:hoodGoal;
+  showInfo(p);mark("3d");
+}
+function reset(){
+  sel=null;cam.gt=[0,.62,0];cam.gdist=6.8;cam.pitch=.38;
+  showInfo(null);$("#hud").textContent=label();
+}
+function label(){return(car==="porsche"?"Porsche 911 GT3 RS":"Subaru Impreza WRX")+(exGoal>.5?" · Ultra 3D":"")}
+function load(kind){
+  car=kind;parts=kind==="porsche"?porsche():subaru();
+  sel=null;exGoal=0;explode=0;hoodGoal=0;hoodT=0;doorGoal=0;doorT=0;
+  cam.gt=[0,.62,0];cam.t=[0,.62,0];cam.gdist=6.8;cam.pitch=.38;
+  $("#hud").textContent=label();showInfo(null);
+  $("#bHood").disabled=kind!=="subaru";$("#bDoor").disabled=kind!=="subaru";
+  $("#bExplode").textContent="💥 Ultra 3D — rozłóż auto";
+}
+
+/* ---------- sterowanie ---------- */
+const ptrs=new Map();
+let down=null,moved=0,lastPinch=0;
+cv.addEventListener("pointerdown",e=>{
+  try{cv.setPointerCapture(e.pointerId)}catch(err){}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){down={x:e.clientX,y:e.clientY,t:performance.now()};moved=0;dragging=true;idle=performance.now()}
+  if(ptrs.size===2){const a=[...ptrs.values()];lastPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
+});
+cv.addEventListener("pointermove",e=>{
+  if(!ptrs.has(e.pointerId))return;
+  const prev=ptrs.get(e.pointerId);
+  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){
+    const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
+    if(lastPinch>0&&d>0){cam.gdist=clamp(cam.gdist*(lastPinch/d),1.2,14);cam.dist=cam.gdist}
+    lastPinch=d;moved=99;return;
+  }
+  if(dragging){
+    moved+=Math.abs(dx)+Math.abs(dy);
+    cam.yaw-=dx*.008;
+    cam.pitch=clamp(cam.pitch+dy*.005,.02,1.25);
+    idle=performance.now();
+  }
+});
+function endPtr(e){
+  if(!ptrs.has(e.pointerId))return;
+  ptrs.delete(e.pointerId);lastPinch=0;
+  if(ptrs.size===0){
+    dragging=false;
+    if(down&&moved<9&&performance.now()-down.t<500){
+      const r=cv.getBoundingClientRect();
+      const px=e.clientX-r.left,py=e.clientY-r.top;
+      const hit=pick(px,py);
+      if(hit)focus(hit);
+    }
+    down=null;
+  }
+}
+cv.addEventListener("pointerup",endPtr);
+cv.addEventListener("pointercancel",endPtr);
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.gdist=clamp(cam.gdist*(1+e.deltaY*.0012),1.2,14);idle=performance.now()},{passive:false});
+
+$("#bExplode").onclick=()=>{
+  exGoal=exGoal>.5?0:1;
+  $("#bExplode").textContent=exGoal>.5?"🧩 Złóż auto z powrotem":"💥 Ultra 3D — rozłóż auto";
+  $("#hud").textContent=label();
+  if(exGoal>.5){if(!sel){cam.gdist=12.4;cam.pitch=.44}mark("3d")}
+  else if(!sel){cam.gdist=6.8;cam.pitch=.38}
+};
+$("#bHood").onclick=()=>{hoodGoal=hoodGoal>.5?0:1;
+  $("#bHood").textContent=hoodGoal>.5?"Zamknij maskę":"Podnieś maskę";
+  if(hoodGoal>.5){sel=null;showInfo(null);cam.gt=[0,.68,.55];cam.gdist=7.6;cam.pitch=.44;mark("3d")}};
+$("#bDoor").onclick=()=>{doorGoal=doorGoal>.5?0:1;
+  $("#bDoor").textContent=doorGoal>.5?"Zamknij drzwi":"Otwórz drzwi";
+  if(doorGoal>.5){mark("3d")}};
+$("#bReset").onclick=()=>{
+  hoodGoal=0;doorGoal=0;exGoal=0;explode=0;
+  $("#bHood").textContent="Podnieś maskę";$("#bDoor").textContent="Otwórz drzwi";
+  $("#bExplode").textContent="💥 Ultra 3D — rozłóż auto";
+  reset();
+};
+$$("[data-car]").forEach(b=>b.onclick=()=>{
+  $$("[data-car]").forEach(x=>x.classList.toggle("on",x===b));
+  load(b.dataset.car);
+});
+
+/* ---------- rysowanie ---------- */
+function resize(){
+  const r=cv.getBoundingClientRect();
+  if(!r.width)return false;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
+  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+  w=r.width;h=r.height;F=Math.min(w,h)*1.2;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return true;
+}
+function line3(a,b,col){
+  const p1=project(a),p2=project(b);
+  if(p1.d<.2||p2.d<.2)return;
+  ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+}
+function drawScene(){
+  if(!resize())return;
+  ctx.clearRect(0,0,w,h);
+  /* podłoga */
+  ctx.lineWidth=1;
+  for(let x=-4;x<=4.001;x+=.5)line3([x,0,-4.5],[x,0,4.5],"rgba(120,190,220,.10)");
+  for(let z=-4.5;z<=4.501;z+=.5)line3([-4,0,z],[4,0,z],"rgba(120,190,220,.10)");
+  const list=[];
+  const eye=camPos();
+  const NEAR=.12;
+  for(const p of parts){
+    const V=buildVerts(p);p._v=V;
+    const CV=V.map(toCam);
+    const D=CV.map(c=>cam.dist-c[2]);
+    const pc=[0,0,0];
+    for(const v of V){pc[0]+=v[0];pc[1]+=v[1];pc[2]+=v[2]}
+    pc[0]/=V.length;pc[1]/=V.length;pc[2]/=V.length;
+    for(const f of p.geo.faces){
+      const a=V[f[0]],b=V[f[1]],c=V[f[2]];
+      let n=norm(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));
+      let cx=0,cy=0,cz=0;
+      for(const i of f){cx+=V[i][0];cy+=V[i][1];cz+=V[i][2]}
+      cx/=f.length;cy/=f.length;cz/=f.length;
+      /* normalna zawsze na zewnątrz bryły */
+      if(dot(n,[cx-pc[0],cy-pc[1],cz-pc[2]])<0)n=[-n[0],-n[1],-n[2]];
+      if(dot(n,[eye[0]-cx,eye[1]-cy,eye[2]-cz])<=0)continue;
+      /* przytnij ścianę do płaszczyzny kamery, żeby nic nie znikało przy zbliżeniu */
+      const poly=[];
+      for(let i=0;i<f.length;i++){
+        const i0=f[i],i1=f[(i+1)%f.length];
+        const d0=D[i0],d1=D[i1],in0=d0>=NEAR,in1=d1>=NEAR;
+        if(in0)poly.push([CV[i0][0],CV[i0][1],d0]);
+        if(in0!==in1){
+          const t=(NEAR-d0)/(d1-d0);
+          poly.push([CV[i0][0]+(CV[i1][0]-CV[i0][0])*t,CV[i0][1]+(CV[i1][1]-CV[i0][1])*t,NEAR]);
+        }
+      }
+      if(poly.length<3)continue;
+      const lig=.58+.44*Math.max(0,dot(n,LIGHT))+.20*Math.max(0,dot(n,LIGHT2));
+      const pts=poly.map(q=>({x:w/2+q[0]*F/q[2],y:h/2-q[1]*F/q[2],d:q[2]}));
+      let dep=0;for(const q of pts)dep+=q.d;dep/=pts.length;
+      const isSel=p===sel;
+      list.push({p,pts,dep,fill:rgba(p.rgb,isSel?Math.min(1.55,lig*1.25):lig,p.a),sel:isSel});
+    }
+  }
+  list.sort((a,b)=>b.dep-a.dep);
+  ctx.lineJoin="round";
+  for(const it of list){
+    ctx.beginPath();
+    ctx.moveTo(it.pts[0].x,it.pts[0].y);
+    for(let i=1;i<it.pts.length;i++)ctx.lineTo(it.pts[i].x,it.pts[i].y);
+    ctx.closePath();
+    ctx.fillStyle=it.fill;ctx.fill();
+    ctx.lineWidth=it.sel?2:.7;
+    ctx.strokeStyle=it.sel?"#8fe3ff":"rgba(0,0,0,.30)";
+    ctx.stroke();
+  }
+}
+
+let last=0;
+function loop(t){
+  requestAnimationFrame(loop);
+  const sec=document.getElementById("t5");
+  if(!sec||!sec.classList.contains("on"))return;
+  const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  cam.dist+=(cam.gdist-cam.dist)*Math.min(1,dt*8);
+  cam.t[0]+=(cam.gt[0]-cam.t[0])*Math.min(1,dt*5);
+  cam.t[1]+=(cam.gt[1]-cam.t[1])*Math.min(1,dt*5);
+  cam.t[2]+=(cam.gt[2]-cam.t[2])*Math.min(1,dt*5);
+  explode+=(exGoal-explode)*Math.min(1,dt*4);
+  hoodT+=(hoodGoal-hoodT)*Math.min(1,dt*4);
+  doorT+=(doorGoal-doorT)*Math.min(1,dt*4);
+  if(!dragging&&ptrs.size===0&&t-idle>3500)cam.yaw+=dt*.22;
+  drawScene();
+}
+
+/* start */
+load("porsche");
+requestAnimationFrame(loop);
+window.addEventListener("resize",()=>resize());
+})();
+</script>
+
+<script type="importmap">
+{"imports":{"three":"./lib/three.module.js"}}
+</script>
+<script type="module">
+import * as THREE from "three";
+import {OrbitControls} from "./lib/controls/OrbitControls.js";
+import {RoomEnvironment} from "./lib/environments/RoomEnvironment.js";
+import {GLTFLoader} from "./lib/loaders/GLTFLoader.js";
+import {MeshoptDecoder} from "./lib/meshopt_decoder.module.js";
+
+const sec=document.getElementById("t6");
+if(sec){
+const canvas=document.getElementById("cvP"),hud=document.getElementById("hudP"),
+ ovl=document.getElementById("loadP"),pw=document.getElementById("progWrap"),
+ pb=document.getElementById("progP"),pt=document.getElementById("pctP"),
+ bLoad=document.getElementById("bLoadP"),bSpin=document.getElementById("bSpinP"),
+ bReset=document.getElementById("bResetP"),info=document.getElementById("pdatP");
+const idleMsg=info.innerHTML;
+const T=(t,d)=>({t,d});
+const RULES=[
+ [/wheel|felg|tyre|tire/i,T("Koło: felga i opona","Felga jest z lekkiego stopu, z centralną nakrętką jak w wyścigówkach — jedno duże koło zamiast pięciu śrub. Opona to jedyny element, który dotyka jezdni: przenosi całą masę auta, napęd i siłę hamowania na asfalt. Im szersza i miększa mieszanka, tym więcej przyczepności, ale też większe opory i szybsze zużycie.")],
+ [/disc/i,T("Tarcza hamulcowa","W GT3 RS tarcze są ceramiczno-kompozytowe (PCCB) — lżejsze i odporniejsze na przegrzanie niż stalowe. Hamowanie to zamiana energii ruchu w ciepło: klocek ściska wirującą tarczę, a ta nagrzewa się do kilkuset stopni. Dlatego tarcza ma nawiercone otwory i wewnętrzne kanały — wentylacja odprowadza to ciepło.")],
+ [/brake|caliper|zacisk/i,T("Zacisk hamulcowy","Hydrauliczny tłok (albo kilka tłoczków) dociska klocek do tarczy, gdy wciskasz pedał. Płyn hamulcowy przenosi siłę z pedału do zacisku — dlatego w przewodach nie może być powietrza. Z przodu GT3 RS pracuje sześć tłoczków, żeby klocek dociskał się równomiernie i mocno.")],
+ [/door|drzwi/i,T("Drzwi","Drzwi to nie tylko wejście — w środku biegnie wzmocnienie boczne, które ma chronić w razie uderzenia z boku, oraz belka z klamką i prowadnicą szyby. W autach wyścigowych drzwi bywają lżejsze, z plastikowymi szybami i pasami zamiast klamek.")],
+ [/hood|maska|bonnet/i,T("Pokrywa przednia (maska)","Niespodzianka: w 911 silnik leży z tyłu, więc pod przednią maską nie ma motoru — jest bagażnik i chłodnice. Otwiera się jĥ, żeby dolać płynu do spryskiwaczy, sprawdzić poziom płynu hamulcowego albo dobić powietrza.")],
+ [/wing|spoiler|drs|skrzyd/i,T("Aktywne skrzydło tylne z DRS","To największe skrzydło, jakie Porsche założyło do seryjnego 911 — wyżej niż dach. Ma system DRS jak w Formule 1: klapka uchyla się hydraulicznie, żeby na prostej zmniejszyć opór powietrza i podnieść prędkość maksymalną, a w zakręcie zamyka się i dociska tylną oś do asfaltu.")],
+ [/headlight|reflektor/i,T("Reflektory","Matrycowe reflektory LED: zamiast jednej żarówki jest kilkadziesiąt diod, które można wygasać pojedynczo. Dzięki temu auto świeci długimi światłami i jednocześnie wycina z wiązki jadące z naprzeciwka, żeby go nie oślepić.")],
+ [/taillight|lampy tylne/i,T("Lampy tylne","Świecą światłem ciągłym (LED), a przy hamowaniu rozjaśniają się mocniej. Pełnią też rolę komunikatu: kierunkowskaz i światło cofania muszą być widoczne z daleka, bo to jedyny sposób, w jaki auto mówi do jadących za nim.")],
+ [/seat|fotel/i,T("Fotel kubełkowy","Kubełek trzyma ciało w zakręcie: wysokie boczki i otwory na pasy szelkowe. W GT3 RS jest z karbonu i alcantary — materiału, który nie ślizga się jak skóra. Dobrze dopasowany fotel to bezpieczeństwo: kierowca nie pływa, więc lepiej czuje, co robi auto.")],
+ [/(^|_)int(_|\d)|dash|deska|kokpit|cockpit|wnętrz/i,T("Deska rozdzielcza i wnętrze","Panel z zegarami i ekranem. W 911 obrotomierz jest na środku, bo to najważniejsza informacja w aucie sportowym: pokazuje, kiedy silnik wkręca się na obroty i kiedy zmienić bieg. Obok są wskaźniki temperatury, ciśnienia i poziomu paliwa.")],
+ [/belt|cinture/i,T("Pas szelkowy","Sześciopunktowy pas wyścigowy przytrzymuje całe ciało, nie tylko biodra — dlatego jest tak skuteczny. Musi być jednak dociągnięty: luźny pas w wypadku nie zatrzyma ciała. Zapina się go inaczej niż zwykły pas — najpierw biodra, potem ramiona.")],
+ [/wiper|wycieracz/i,T("Wycieraczka","Gumowa krawędź ściąga wodę z szyby, a ramię dociska ją sprężyną. W autach sportowych wycieraczki bywają schowane pod linią maski — mniej stawiają opór powietrza. Płyn do spryskiwaczy warto uzupełniać przed zimą.")],
+ [/susp|zawieszen|amortyz/i,T("Zawieszenie","Sprężyna trzyma masę auta, amortyzator tłumi jej drgania. W GT3 RS amortyzatory mają regulację odbicia i dobicia oraz można je przełączać między trybem drogowym a torowym. Sztywne zawieszenie to mniej przechyłów w zakręcie, ale mniej komfortu na dziurach.")],
+ [/undercarriage|podwozi|diffus|dyfuzor/i,T("Podwozie i dyfuzor","Podłoga auta jest prawie płaska, żeby powietrze płynęło pod nim spokojnie. Dyfuzor z tyłu rozpręża to powietrze, tworząc podciśnienie, które przysysa auto do drogi bez zwiększania oporu. Stąd bierze się docisk aerodynamiczny.")],
+ [/fan|wentylator|chłodnic/i,T("Wentylator i chłodnica","Gdy auto stoi, przez chłodnicę nie przepływa powietrze — wtedy włącza się wentylator i zasysa je z zewnątrz. Bez niego silnik zagotowałby się w korku. Chłodnica oddaje ciepło z płynu do powietrza, a termostat pilnuje, żeby silnik pracował w optymalnej temperaturze.")],
+ [/steer|kierownic|^sw/i,T("Kierownica i przełączniki","Kierownica przenosi ruch rąk na koła przez maglownicę i drążki kierownicze. W GT3 RS pokrętła na kierownicy ustawiają tryb jazdy, tłumienie amortyzatorów i poziom kontroli trakcji — wszystko pod palcami, bez puszczania rąk z kierownicy.")],
+ [/body|nadwoz|karoser|aero|EXT_/i,T("Nadwozie i elementy aerodynamiczne","Karoseria z aluminium i tworzyw, z doklejonymi elementami aero: lotkami, finami i wlotami. Każdy z nich ma zadanie — albo dosłać powietrze do chłodnicy, albo wytworzyć docisk. W GT3 RS sam docisk przy dużej prędkości to setki kilogramów.")]
+];
+function cls(nm){for(const [re,o] of RULES)if(re.test(nm))return o;return T("Element nadwozia","Ten element nie ma w pliku własnej nazwy. Obróć auto i kliknij coś większego — felgę, tarczę, skrzydło, maskę albo fotel, żeby zobaczyć pełny opis.");}
+const R={ready:false,selMats:[],focus:null,minD:1,maxD:20};
+function nameOf(o){let n=o;for(let i=0;i<10&&n;i++,n=n.parent){const nm=n.name||"";if(nm&&!/^(Object_|Sketchfab|root$|GLTF|992|RootNode)/i.test(nm))return nm;}return o.name||"element";}
+function clearSel(){for(const m of R.selMats){m.mat.emissive.setHex(m.h);m.mat.emissiveIntensity=m.i;}R.selMats.length=0;}
+function showIdle(){clearSel();info.innerHTML=idleMsg;hud.textContent="Porsche 911 GT3 RS";R.focus=null;R.ctl&&(R.ctl.autoRotate=true);bSpin.classList.add("on");bSpin.textContent="⏸ Zatrzymaj obrót";}
+
+function pick(ev){
+  if(!R.ready)return;
+  const r=canvas.getBoundingClientRect();
+  const p={x:((ev.clientX-r.left)/r.width)*2-1,y:-((ev.clientY-r.top)/r.height)*2+1};
+  const ray=new THREE.Raycaster();ray.setFromCamera(p,R.cam);
+  const hits=ray.intersectObject(R.root,true);
+  if(!hits.length){showIdle();return;}
+  const hit=hits[0].object,nm=nameOf(hit),o=cls(nm);
+  let re=null;for(const [rx] of RULES)if(rx.test(nm)){re=rx;break;}
+  let grp=hit;if(re){let n=hit;while(n.parent&&re.test(n.parent.name||"")){grp=n.parent;n=n.parent;}}
+  clearSel();
+  const meshes=[];grp.traverse(n=>{if(n.isMesh)meshes.push(n)});
+  if(!meshes.length&&hit.isMesh)meshes.push(hit);
+  for(const m of meshes){const mats=Array.isArray(m.material)?m.material:[m.material];for(const mt of mats){if(mt&&mt.emissive){R.selMats.push({mat:mt,h:mt.emissive.getHex(),i:mt.emissiveIntensity});mt.emissive.setHex(0x1d6f92);mt.emissiveIntensity=.65;}}}
+  const box=new THREE.Box3().setFromObject(grp),c=box.getCenter(new THREE.Vector3());
+  const rad=Math.max(.25,box.getBoundingSphere(new THREE.Sphere()).radius);
+  R.focus={c,d:Math.min(R.maxD*.8,Math.max(R.minD*1.15,rad*3.4))};
+  hud.textContent=o.t+" · "+nm;
+  info.innerHTML='<button class="close" aria-label="Zamknij">×</button><h3>'+o.t+'</h3><p>'+o.d+'</p><p class="mu" style="font-size:12px">Część w pliku: <code>'+nm+'</code> · siatek: '+meshes.length+'</p>';
+  info.querySelector(".close").onclick=showIdle;
+  R.ctl.autoRotate=false;bSpin.classList.remove("on");bSpin.textContent="▶ Włącz obrót";
+}
+
+function resize(){if(!R.rend)return;const w=canvas.clientWidth||canvas.parentElement.clientWidth,h=canvas.clientHeight||w*0.75;R.rend.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix();}
+
+function loop(){
+  requestAnimationFrame(loop);
+  if(!R.ready||!sec.classList.contains("on"))return;
+  R.ctl.update();
+  if(R.focus){
+    R.ctl.target.lerp(R.focus.c,.14);
+    const d=R.cam.position.distanceTo(R.ctl.target);
+    const dir=R.cam.position.clone().sub(R.ctl.target).normalize();
+    R.cam.position.copy(R.ctl.target).addScaledVector(dir,d+(R.focus.d-d)*.14);
+    if(R.ctl.target.distanceTo(R.focus.c)<.01&&Math.abs(d-R.focus.d)<.05)R.focus=null;
+  }
+  R.rend.render(R.scene,R.cam);
+}
+
+async function start(){
+  const rend=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:"high-performance"});
+  rend.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  rend.toneMapping=THREE.ACESFilmicToneMapping;rend.toneMappingExposure=1.02;
+  rend.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(0x0f1b23);
+  const pm=new THREE.PMREMGenerator(rend);
+  scene.environment=pm.fromScene(new RoomEnvironment(),0.02).texture;
+  scene.add(new THREE.HemisphereLight(0xdfeef7,0x22303a,1.0));
+  const key=new THREE.DirectionalLight(0xffffff,2.4);key.position.set(5,7,4);scene.add(key);
+  const rim=new THREE.DirectionalLight(0x9fd0e6,1.2);rim.position.set(-6,3,-5);scene.add(rim);
+  const cam=new THREE.PerspectiveCamera(38,4/3,.05,600);
+  const ctl=new OrbitControls(cam,canvas);
+  ctl.enableDamping=true;ctl.dampingFactor=.075;ctl.autoRotate=true;ctl.autoRotateSpeed=.75;
+  ctl.minPolarAngle=.1;ctl.maxPolarAngle=Math.PI*.495;ctl.enablePan=false;ctl.zoomSpeed=.85;
+  const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const gltf=await loader.loadAsync("models/porsche-992-gt3-rs.glb",e=>{
+    if(e&&e.total){const p=Math.min(99,Math.round(e.loaded/e.total*100));pb.style.width=p+"%";pt.textContent=p+"%";}
+  });
+  const root=gltf.scene;
+  const b0=new THREE.Box3().setFromObject(root),s0=b0.getSize(new THREE.Vector3());
+  root.scale.setScalar(4.55/Math.max(s0.x,s0.y,s0.z));
+  const b1=new THREE.Box3().setFromObject(root),c1=b1.getCenter(new THREE.Vector3());
+  root.position.sub(c1);
+  const b2=new THREE.Box3().setFromObject(root),size=b2.getSize(new THREE.Vector3());
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(Math.max(size.x,size.z)*1.45,64),new THREE.MeshStandardMaterial({color:0x0c1620,roughness:.92,metalness:0}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=b2.min.y-.005;scene.add(floor);
+  scene.add(root);
+  const far=Math.max(size.x,size.z)*1.25+.9;
+  cam.position.set(far*.6,size.y*1.05,far*.85);
+  ctl.target.set(0,size.y*.22,0);
+  ctl.minDistance=Math.max(.5,size.y*.55);ctl.maxDistance=far*3.4;ctl.update();
+  R.minD=ctl.minDistance;R.maxD=ctl.maxDistance;
+  R.scene=scene;R.cam=cam;R.ctl=ctl;R.rend=rend;R.root=root;R.ready=true;
+  resize();window.addEventListener("resize",resize);
+  let tris=0,meshes=0;root.traverse(n=>{if(n.isMesh){meshes++;const g=n.geometry;if(g&&g.index)tris+=g.index.count/3;else if(g)tris+=g.attributes.position.count/3;}});
+  ovl.style.display="none";
+  hud.textContent="Porsche 911 GT3 RS · "+meshes+" siatek · "+Math.round(tris/1000)+" tys. trójkątów";
+  requestAnimationFrame(loop);
+}
+
+bLoad.onclick=async()=>{
+  bLoad.disabled=true;bLoad.textContent="Wczytuję model…";pw.style.display="block";
+  try{await start();}
+  catch(e){ovl.innerHTML='<div style="max-width:330px">Nie udało się wczytać modelu.<br><span class="mu" style="font-size:13px">'+(e&&e.message?e.message:String(e))+'</span><br><br><span class="mu" style="font-size:13px">Strona musi być otwarta przez serwer http (na przykład GitHub Pages), a plik <code>models/porsche-992-gt3-rs.glb</code> musi leżeć obok HTML-a. Otwarcie pliku z dysku (file://) zablokuje wczytywanie modułów.</span></div>';}
+};
+bSpin.onclick=()=>{if(!R.ctl)return;R.ctl.autoRotate=!R.ctl.autoRotate;bSpin.classList.toggle("on",R.ctl.autoRotate);bSpin.textContent=R.ctl.autoRotate?"⏸ Zatrzymaj obrót":"▶ Włącz obrót";};
+bReset.onclick=()=>{if(!R.ready)return;showIdle();R.ctl.reset();};
+
+let down=null;
+canvas.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};});
+canvas.addEventListener("pointerup",e=>{
+  if(!down)return;
+  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;
+  if(moved<8)pick(e);
+});
+}
+</script>
+</body>
+</html>
