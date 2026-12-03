@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Auto od zera do znawcy — z garażem 3D</title>
+<title>Auto od zera do znawcy — z prawdziwym modelem 3D</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;700&family=Barlow:wght@400;500&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:#f3f5f6;--pn:#fff;--tx:#14212a;--mu:#5a6b75;--ln:#d5dde1;--ac:#1c4f6b;--am:#b86e00;--ic:#0a7ea4;--ok:#1b7a43;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -80,10 +80,8 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 .bpdr{animation:pdr 1.2s ease-in-out infinite}
 .wheelbump{animation:bump 2.4s ease-in-out infinite}
 .springz{animation:spring 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
-/* garaż 3D */
+/* model 3D */
 .stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(120% 90% at 50% 0%,#33566b 0%,#1b2e3a 55%,#122029 100%)}
-#cv{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:grab}
-#cv:active{cursor:grabbing}
 .stage .hud{position:absolute;left:10px;top:10px;font-size:12px;color:#cfe4ef;background:#0a1620b8;padding:5px 9px;border-radius:8px;pointer-events:none;max-width:70%}
 .stage .zoomhint{position:absolute;right:10px;bottom:10px;font-size:11px;color:#9fd0e6;background:#0a1620b8;padding:4px 8px;border-radius:8px;pointer-events:none}
 .tb3d{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
@@ -437,36 +435,10 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 </section>
 
 <section id="t5">
-<h2>Garaż 3D</h2>
-<p>Dwa prawdziwe auta do obejrzenia ze wszystkich stron. <b>Przeciągnij palcem</b>, żeby obrócić, <b>uszczyknij dwoma palcami</b>, żeby przybliżyć. Kliknij dowolną część — auto podjedzie do niej, a niżej pojawi się wyjaśnienie, co to jest i jak działa.</p>
-<p class="mu">W Subaru możesz podnieść maskę i otworzyć drzwi. Przycisk <b>Ultra 3D</b> rozkłada całe auto na części (exploded view) — wtedy widać silnik, skrzynię, hamulce i wszystko, co normalnie jest schowane pod blachą.</p>
-
-<div class="figure" style="padding:8px">
-<div class="tb3d" role="tablist" aria-label="Wybór auta">
-<button class="pill on" data-car="porsche">Porsche 911 GT3 RS</button>
-<button class="pill" data-car="subaru">Subaru Impreza WRX</button>
-</div>
-<div class="stage">
-<canvas id="cv" aria-label="Interaktywny model 3D samochodu"></canvas>
-<div class="hud" id="hud">Porsche 911 GT3 RS</div>
-<div class="zoomhint">przeciągnij • uszczypnij • kliknij część</div>
-</div>
-<div class="tb3d">
-<button class="btn pri" id="bExplode">💥 Ultra 3D — rozłóż auto</button>
-<button class="btn" id="bHood" disabled>Podnieś maskę</button>
-<button class="btn" id="bDoor" disabled>Otwórz drzwi</button>
-<button class="btn" id="bReset">Reset</button>
-</div>
-<div class="pdat" id="pdat"><span class="mu">Kliknij dowolną część auta, żeby ją przybliżyć i przeczytać, do czego służy.</span></div>
-</div>
-
-<div class="card"><b>Jak oglądać model:</b> obracaj, żeby znaleźć ciekawą część, potem kliknij. Gdy auto jest rozłożone (Ultra 3D), każdy element odsuwa się od reszty — łatwiej dojrzeć, co gdzie leży. Strzałki na dole wracają do widoku całości.</div>
-</section>
-
-<section id="t6">
 <h2>Prawdziwy model 3D: Porsche 911 GT3 RS (992)</h2>
-<p>To już nie bryły — to <b>prawdziwy model glTF</b>: 903 tysiące trójkątów, 41 tekstur, osobne siatki dla każdej śrubki. Możesz go obracać, przybliżać i <b>kliknąć dowolną część</b>, żeby zobaczyć, jak się nazywa i do czego służy.</p>
-<p class="mu">Model wczyta się dopiero po kliknięciu — dzięki temu reszta strony (silnik, quiz, garaż) otwiera się natychmiast i nie pobiera 8,6 MB na zapas.</p>
+<p><b>Prawdziwy model glTF</b>: 903 tysiące trójkątów, 41 tekstur, osobne siatki dla każdej śrubki. Możesz go obracać, przybliżać i <b>kliknąć dowolną część</b>, żeby zobaczyć, jak się nazywa i do czego służy.</p>
+<p>Model składa się z <b>361 osobnych siatek</b>, więc obsługuje pełny <b>exploded view</b>: przycisk niżej rozsuwa wszystkie elementy od środka auta — felgi odjeżdżają na boki, nadwozie i szyby unoszą się na zewnątrz, a silnik, wnętrze i podwozie rozkładają się warstwami. Drugie kliknięcie składa wszystko z powrotem.</p>
+<p class="mu">Model wczyta się dopiero po kliknięciu — dzięki temu reszta strony (silnik, quiz, słowniczek) otwiera się natychmiast i nie pobiera 8,6 MB na zapas.</p>
 
 <div class="figure" style="padding:8px">
 <div class="stage">
@@ -484,6 +456,7 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 </div>
 <div class="tb3d">
 <button class="btn on" id="bSpinP">⏸ Zatrzymaj obrót</button>
+<button class="btn" id="bExplodeP" disabled>💥 Exploded view — rozłóż</button>
 <button class="btn" id="bResetP">Reset widoku</button>
 </div>
 <div class="pdat" id="pdatP"><span class="mu">Kliknij dowolną część auta — podświetli się i przeczytasz, co to jest.</span></div>
@@ -495,7 +468,7 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 </main>
 
 <nav class="nv" aria-label="Nawigacja">
-<button data-t="0" class="on">Silnik</button><button data-t="1">Części</button><button data-t="2">Turbo i nitro</button><button data-t="3">Quiz</button><button data-t="4">Słownik</button><button data-t="5">Garaż 3D</button><button data-t="6">Model glTF</button>
+<button data-t="0" class="on">Silnik</button><button data-t="1">Części</button><button data-t="2">Turbo i nitro</button><button data-t="3">Quiz</button><button data-t="4">Słownik</button><button data-t="5">Model 3D</button>
 </nav>
 
 <script>
@@ -736,457 +709,7 @@ $$(".nv button").forEach(b=>b.onclick=()=>{$$(".nv button").forEach(x=>x.classLi
 $$("section").forEach(s=>s.classList.toggle("on",s.id==="t"+b.dataset.t));window.scrollTo(0,0)});
 rq();lvl();
 
-/* ==================================================================
-   GARAŻ 3D — mały własny renderer (bez bibliotek, działa offline)
-   ================================================================== */
-(function(){
-const cv=$("#cv");if(!cv)return;
-const ctx=cv.getContext("2d");
-let w=600,h=450,F=600;
-const cam={yaw:.72,pitch:.38,dist:6.8,gdist:6.8,t:[0,.62,0],gt:[0,.62,0]};
-let explode=0,exGoal=0,hoodT=0,hoodGoal=0,doorT=0,doorGoal=0;
-let sel=null,car="porsche",parts=[],idle=0,dragging=false;
 
-const clamp=(v,a,b)=>a<v?(v>b?b:v):a;
-const hypot=Math.hypot;
-function norm(a){const l=hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}
-function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
-function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]}
-function hexv(h){h=h.replace("#","");return[parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)]}
-function rgba(c,f,a){return"rgba("+clamp(Math.round(c[0]*f),0,255)+","+clamp(Math.round(c[1]*f),0,255)+","+clamp(Math.round(c[2]*f),0,255)+","+a+")"}
-const LIGHT=norm([-.42,.86,.32]);
-const LIGHT2=norm([.55,.45,-.6]);
-
-function rotM(r){
-  const ax=r[0]*Math.PI/180,ay=r[1]*Math.PI/180,az=r[2]*Math.PI/180;
-  const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay),cz=Math.cos(az),sz=Math.sin(az);
-  const A=[[cz,-sz,0],[sz,cz,0],[0,0,1]],B=[[cy,0,sy],[0,1,0],[-sy,0,cy]],C=[[1,0,0],[0,cx,-sx],[0,sx,cx]];
-  const m=(X,Y)=>X.map(row=>[0,1,2].map(j=>row[0]*Y[0][j]+row[1]*Y[1][j]+row[2]*Y[2][j]));
-  return m(m(A,B),C);
-}
-function ap(m,v){return[m[0][0]*v[0]+m[0][1]*v[1]+m[0][2]*v[2],m[1][0]*v[0]+m[1][1]*v[1]+m[1][2]*v[2],m[2][0]*v[0]+m[2][1]*v[1]+m[2][2]*v[2]]}
-
-function makeGeo(p){
-  let verts=[],faces=[];
-  if(p.cyl){
-    const seg=16,r=p.s[0]/2,hh=p.s[1]/2,ax=p.axis||"y";
-    for(let ring=0;ring<2;ring++){const off=ring?hh:-hh;
-      for(let i=0;i<seg;i++){const t=i/seg*Math.PI*2,c=Math.cos(t)*r,s=Math.sin(t)*r;
-        if(ax==="x")verts.push([off,c,s]);else if(ax==="z")verts.push([c,s,off]);else verts.push([c,off,s]);}}
-    for(let i=0;i<seg;i++){const j=(i+1)%seg;faces.push([i,j,seg+j,seg+i]);}
-    const cap1=[],cap0=[];
-    for(let i=0;i<seg;i++){cap1.push(seg+i);cap0.push(seg-1-i);}
-    faces.push(cap1);faces.push(cap0);
-  }else{
-    const x=p.s[0]/2,y=p.s[1]/2,z=p.s[2]/2;
-    verts=[[-x,-y,-z],[x,-y,-z],[x,y,-z],[-x,y,-z],[-x,-y,z],[x,-y,z],[x,y,z],[-x,y,z]];
-    faces=[[0,1,2,3],[4,5,6,7],[0,1,5,4],[3,2,6,7],[0,3,7,4],[1,2,6,5]];
-  }
-  const M=rotM(p.r||[0,0,0]);
-  const base=verts.map(v=>{const q=ap(M,v);return[q[0]+p.p[0],q[1]+p.p[1],q[2]+p.p[2]]});
-  return{base,faces};
-}
-
-function rotAbout(v,piv,axis,a){
-  const x=v[0]-piv[0],y=v[1]-piv[1],z=v[2]-piv[2],s=Math.sin(a),c=Math.cos(a);
-  if(axis==="x")return[piv[0]+x,piv[1]+y*c-z*s,piv[2]+y*s+z*c];
-  if(axis==="y")return[piv[0]+x*c+z*s,piv[1]+y,piv[2]-x*s+z*c];
-  return[piv[0]+x*c-y*s,piv[1]+x*s+y*c,piv[2]+z];
-}
-function buildVerts(p){
-  const hT=p.anim==="hood"?hoodT:p.anim==="door"?doorT:0;
-  const out=new Array(p.geo.base.length);
-  for(let i=0;i<out.length;i++){
-    const b=p.geo.base[i];
-    let v=[b[0]+p.x[0]*explode,b[1]+p.x[1]*explode,b[2]+p.x[2]*explode];
-    if(hT>.001&&p.hinge)v=rotAbout(v,p.hinge.piv,p.hinge.axis,p.hinge.ang*hT);
-    out[i]=v;
-  }
-  return out;
-}
-function toCam(p){
-  const vx=p[0]-cam.t[0],vy=p[1]-cam.t[1],vz=p[2]-cam.t[2];
-  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);
-  const x=vx*cy-vz*sy,z1=vx*sy+vz*cy;
-  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
-  return[x,vy*cp-z1*sp,vy*sp+z1*cp];
-}
-function fromCam(c){
-  const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);
-  const y=c[1]*cp+c[2]*sp,z=-c[1]*sp+c[2]*cp;
-  const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw);
-  return[c[0]*cy+z*sy,y,-c[0]*sy+z*cy];
-}
-function project(p){const c=toCam(p),d=cam.dist-c[2],f=F/Math.max(d,.08);return{x:w/2+c[0]*f,y:h/2-c[1]*f,d}}
-
-/* ---------- auta ---------- */
-function A(list,n,c,p,s,o){
-  o=o||{};
-  const q={n,c,p,s,r:o.r||[0,0,0],x:o.x||[0,0,0]};
-  q.rgb=hexv(c);q.a=o.a||1;q.i=o.i||null;q.pick=!!o.i;
-  if(o.cyl){q.cyl=1;q.axis=o.axis||"y"}
-  if(o.hinge)q.hinge=o.hinge;
-  if(o.anim)q.anim=o.anim;
-  q.geo=makeGeo(q);
-  list.push(q);return q;
-}
-const GLASS="#9fcfe4";
-
-function porsche(){
-  const L=[];
-  const gold="#d4ac2c",blk="#1b232a",silver="#bcc7ce",dark="#42525c",red="#c9303a";
-  A(L,"Nadwozie",red,[0,.50,0],[1.74,.34,4.16],{x:[0,2.0,0],
-    i:["Karoseria z aluminium i stali. W 911 silnik siedzi z tyłu, a bagażnik z przodu.","Nadwozie to nie tylko wygląd: sztywna konstrukcja przenosi siły z zawieszenia i chroni w wypadku. Strefy zgniotu mają się odkształcić, żeby nie zrobił tego przedział pasażerski."]});
-  A(L,"Błotnik przedni",red,[0,.75,1.55],[1.66,.20,1.05],{x:[0,1.2,2.1]});
-  A(L,"Bok nadwozia",red,[-.79,.82,-.15],[.26,.42,3.3],{x:[-1.7,1.1,.2]});
-  A(L,"Bok nadwozia",red,[.79,.82,-.15],[.26,.42,3.3],{x:[1.7,1.1,.2]});
-  A(L,"Tylne błotniki",red,[-.77,.86,-1.25],[.34,.28,1.75],{x:[-1.6,1.4,-1.0]});
-  A(L,"Tylne błotniki",red,[.77,.86,-1.25],[.34,.28,1.75],{x:[1.6,1.4,-1.0]});
-  A(L,"Pokrywa przednia",red,[0,.85,1.6],[1.48,.07,1.0],{x:[0,2.1,1.8]});
-  A(L,"Pokrywa silnika",red,[0,1.00,-1.62],[1.35,.08,.95],{x:[0,2.2,-1.9],
-    i:["Pokrywa komory silnika (911 ma silnik z tyłu, pod tą klapą).","Po otwarciu widać płaski silnik bokser, filtr powietrza i układ wydechowy. Woda chłodząca i olej mają osobne chłodnice z przodu auta."]});
-  A(L,"Dach",red,[0,1.22,-.42],[1.34,.08,1.5],{x:[0,2.6,0]});
-  A(L,"Przednia szyba",GLASS,[0,1.03,.42],[1.32,.54,.05],{r:[-38,0,0],a:.5,x:[0,2.3,1.6]});
-  A(L,"Tylna szyba",GLASS,[0,1.03,-1.18],[1.28,.46,.05],{r:[42,0,0],a:.5,x:[0,2.3,-1.7]});
-  A(L,"Szyba boczna",GLASS,[-.68,1.10,-.3],[.04,.15,1.5],{a:.45,x:[-2.0,1.9,0]});
-  A(L,"Szyba boczna",GLASS,[.68,1.10,-.3],[.04,.15,1.5],{a:.45,x:[2.0,1.9,0]});
-  A(L,"Zderzak przedni",red,[0,.56,2.0],[1.72,.40,.30],{x:[0,.8,2.9]});
-  A(L,"Splitter",blk,[0,.34,2.12],[1.8,.05,.34],{x:[0,.35,3.4]});
-  A(L,"Zderzak tylny",red,[0,.52,-2.06],[1.74,.36,.28],{x:[0,.8,-2.9]});
-  A(L,"Dyfuzor",blk,[0,.34,-2.12],[1.5,.13,.22],{x:[0,.35,-3.4]});
-  A(L,"Progi",blk,[-.88,.35,0],[.08,.12,2.3],{x:[-2.2,.5,0]});
-  A(L,"Progi",blk,[.88,.35,0],[.08,.12,2.3],{x:[2.2,.5,0]});
-  A(L,"Lusterko",red,[-.93,.98,.72],[.2,.07,.11],{x:[-2.6,1.8,.5]});
-  A(L,"Lusterko",red,[.93,.98,.72],[.2,.07,.11],{x:[2.6,1.8,.5]});
-  A(L,"Reflektor",silver,[-.56,.80,2.05],[.34,.12],{cyl:1,axis:"z",x:[-.7,1.3,1.0]});
-  A(L,"Reflektor",silver,[.56,.80,2.05],[.34,.12],{cyl:1,axis:"z",x:[.7,1.3,1.0]});
-  A(L,"Lampa tylna",blk,[0,.93,-2.1],[1.55,.09,.05],{x:[0,1.5,-1.6]});
-  /* skrzydło */
-  A(L,"Skrzydło tylne",blk,[0,1.32,-1.96],[1.72,.06,.52],{x:[0,1.9,-2.4],
-    i:["Duże skrzydło GT3 RS, zamocowane „swan neck” — od góry, nie od dołu.","Powietrze nad autem pędzi szybciej, więc ma niższe ciśnienie. Skrzydło zawraca strumień do góry i dociska auto do asfaltu. Przy dużej prędkości daje setki kilogramów docisku, dzięki czemu zakręty można brać szybciej."]});
-  A(L,"Wspornik skrzydła",blk,[-.50,1.15,-1.96],[.09,.34,.14],{x:[-.8,2.2,-1.4]});
-  A(L,"Wspornik skrzydła",blk,[.50,1.15,-1.96],[.09,.34,.14],{x:[.8,2.2,-1.4]});
-  /* koła */
-  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach((k,i)=>{
-    const sx=k[0],z=k[1]*1.28;
-    A(L,"Opona","#2b333a",[sx*.92,.36,z],[.72,.32],{cyl:1,axis:"x",x:[sx*1.5,.35,z*.9],
-      i:i===0?["Opony i felgi. Tył jest szerszy od przodu, żeby przenieść moc.","Opona to jedyny kontakt auta z drogą — całe przyspieszanie, hamowanie i skręcanie przechodzi przez cztery plamy wielkości dłoni. Miękka mieszanka lepi się mocniej, ale szybciej się zużywa."]:null});
-    A(L,"Felga",gold,[sx*.93,.36,z],[.50,.24],{cyl:1,axis:"x",x:[sx*1.6,.35,z*.9]});
-    A(L,"Tarcza hamulcowa",silver,[sx*.70,.36,z],[.42,.06],{cyl:1,axis:"x",x:[sx*1.9,.2,z*.95],
-      i:i===0?["Tarcza hamulcowa. W GT3 RS ceramiczno-węglowa (PCCB).","Zacisk dociska klocki do tarczy, która obraca się z kołem. Tarcie zamienia energię ruchu w ciepło. Tarcze ceramiczne są lżejsze i nie mdleją po kilku ostrych hamowaniach."]:null});
-    A(L,"Zacisk",red,[sx*.66,.50,z],[.10,.17,.10],{x:[sx*1.9,.3,z*.95]});
-    A(L,"Amortyzator",silver,[sx*.64,.62,z],[.11,.5,.11],{x:[sx*1.1,-.2,z*.95]});
-  });
-  /* mechanika */
-  A(L,"Silnik bokser",dark,[0,.45,-1.45],[.98,.34,.74],{x:[0,-.3,-1.2],
-    i:["Silnik typu bokser: 6 cylindrów leży poziomo naprzeciw siebie, po trzy na stronę. Napędza tylne koła.","Cylindry „biją się” na boki, więc silnik jest niski, a środek ciężkości auta bardzo nisko. Tylne położenie daje świetną trakcję przy przyspieszaniu, ale w zakręcie tył jest cięższy — dlatego 911 ma szerokie tylne opony i dużo elektroniki, która go pilnuje."]});
-  A(L,"Skrzynia biegów",dark,[0,.43,-.72],[.52,.32,.5],{x:[0,-.3,-.3],
-    i:["Przekładnia — w 911 zwykle PDK (dwusprzęgłowa) albo manualna.","Zmienia obroty silnika na obroty kół. Dwusprzęgłowa ma dwa sprzęgła: jedno dla biegów parzystych, drugie dla nieparzystych, więc kolejny bieg jest już przygotowany i zmiana trwa milisekundy, bez przerwy w ciągu mocy."]});
-  A(L,"Bak paliwa",gold,[0,.52,.35],[1.0,.22,.66],{x:[0,-.8,.9],
-    i:["Zbiornik paliwa, u 911 z przodu, przed przednią osią.","Pompa tłoczy paliwo pod ciśnieniem do wtryskiwaczy. Umieszczenie baku z przodu i silnika z tyłu daje autu korzystny rozkład masy — blisko 50 na 50."]});
-  A(L,"Chłodnica",dark,[0,.62,1.98],[1.15,.44,.08],{x:[0,-.2,1.5],
-    i:["Chłodnice: wody, oleju i powietrza doładowującego — wszystkie z przodu.","Silnik jest z tyłu, ale chłodnice muszą stać tam, gdzie jest najwięcej powietrza. Płyn wędruje długimi przewodami przez całe auto, dlatego 911 ma ich aż kilka i duże wentylatory."]});
-  A(L,"Wydech",silver,[-.26,.30,-1.9],[.12,.9],{cyl:1,axis:"z",x:[-.4,-.7,-1.2],
-    i:["Układ wydechowy: kolektory, katalizatory, tłumiki i końcówki.","Spaliny opuszczają silnik, przechodzą przez katalizator (oczyszcza je) i tłumik (wycisza). W sportowych autach klapy w tłumiku otwierają się przy ostrym gazie, żeby było głośniej i lżej."]});
-  A(L,"Wydech",silver,[.26,.30,-1.9],[.12,.9],{cyl:1,axis:"z",x:[.4,-.7,-1.2]});
-  A(L,"Fotel",blk,[-.33,.87,-.05],[.42,.46,.54],{x:[-.2,.5,.5]});
-  A(L,"Fotel",blk,[.33,.87,-.05],[.42,.46,.54],{x:[.2,.5,.5]});
-  A(L,"Kierownica",blk,[-.34,.97,.55],[.34,.05],{cyl:1,axis:"z",r:[-25,0,0],x:[-.5,.7,.7],
-    i:["Kierownica i przekładnia kierownicza.","Obrót kierownicy przesuwa drążki, a te skręcają przednie koła. Wspomaganie elektryczne zmniejsza siłę potrzebną do kręcenia i pozwala zmieniać „ciężar” kierownicy w zależności od trybu jazdy."]});
-  A(L,"Akumulator",blk,[.55,.57,1.3],[.24,.18,.22],{x:[.5,-.4,1.0]});
-  A(L,"Komputer ECU",blk,[-.55,.62,-.95],[.2,.08,.22],{x:[-.5,-.2,-.4]});
-  return L;
-}
-
-function subaru(){
-  const L=[];
-  const blue="#3b74e0",blk="#1b232a",gold="#d4ac2c",silver="#bcc7ce",dark="#42525c",red="#c1272d";
-  A(L,"Nadwozie",blue,[0,.56,-.1],[1.66,.36,4.0],{x:[0,2.0,0],
-    i:["Karoseria Subaru Impreza WRX — czterodrzwiowy sedan z napędem na cztery koła.","Nadwozie przenosi siły z zawieszenia i chroni w wypadku. W Imprezie jest sztywniejsze niż w zwykłym aucie, bo napęd 4x4 i turbo generują duże obciążenia."]});
-  A(L,"Bok nadwozia",blue,[-.77,.86,-1.05],[.26,.30,1.95],{x:[-.7,2.0,0]});
-  A(L,"Bok nadwozia",blue,[.77,.86,-1.05],[.26,.30,1.95],{x:[.7,2.0,0]});
-  A(L,"Błotnik przedni",blue,[-.77,.96,1.35],[.20,.34,1.3],{x:[-.7,2.0,.6]});
-  A(L,"Błotnik przedni",blue,[.77,.96,1.35],[.20,.34,1.3],{x:[.7,2.0,.6]});
-  A(L,"Maska",blue,[0,1.02,1.3],[1.5,.07,1.4],{x:[0,2.6,1.0],hinge:{axis:"x",piv:[0,1.02,.6],ang:-1.05},
-    i:["Maska — pokrywa komory silnika. Otwiera się od strony chłodnicy, zawiasy są przy szybie.","Pod nią leży silnik bokser, turbosprężarka i intercooler. Kliknij „Podnieś maskę” na dole, żeby zobaczyć, co jest w środku."]});
-  A(L,"Zderzak przedni",blue,[0,.62,2.0],[1.6,.5,.28],{x:[0,1.6,1.1]});
-  A(L,"Atrapa",blk,[0,.78,2.14],[.8,.2,.04],{x:[0,1.6,1.6]});
-  A(L,"Dach",blue,[0,1.33,-.5],[1.42,.07,1.6],{x:[0,2.9,0]});
-  A(L,"Przednia szyba",GLASS,[0,1.09,.44],[1.3,.5,.05],{r:[-34,0,0],a:.5,x:[0,2.9,.5]});
-  A(L,"Tylna szyba",GLASS,[0,1.1,-1.46],[1.28,.42,.05],{r:[30,0,0],a:.5,x:[0,2.9,-.7]});
-  A(L,"Szyba boczna",GLASS,[-.70,1.13,-1.05],[.04,.26,.8],{a:.45,x:[-.7,2.9,-.4]});
-  A(L,"Szyba boczna",GLASS,[.70,1.13,-1.05],[.04,.26,.8],{a:.45,x:[.7,2.9,-.4]});
-  A(L,"Drzwi",blue,[-.86,.85,.1],[.06,.46,1.4],{x:[-.9,.3,.2],anim:"door",hinge:{axis:"y",piv:[-.86,.85,.8],ang:1.08},
-    i:["Drzwi z belką ochronną w środku.","Belka w drzwiach przenosi siłę uderzenia z boku na resztę nadwozia. Szyba jest hartowana — rozpada się w drobne kawałki, a nie w ostre odłamki. Uchwyt zwalnia zamek, który normalnie trzyma drzwi w trzech punktach."]});
-  A(L,"Drzwi",blue,[.86,.85,.1],[.06,.46,1.4],{x:[.9,.3,.2],anim:"door",hinge:{axis:"y",piv:[.86,.85,.8],ang:-1.08}});
-  A(L,"Szyba w drzwiach",GLASS,[-.86,1.14,.02],[.04,.24,1.28],{a:.42,anim:"door",hinge:{axis:"y",piv:[-.86,.85,.8],ang:1.08},x:[-.9,.3,.2]});
-  A(L,"Szyba w drzwiach",GLASS,[.86,1.14,.02],[.04,.24,1.28],{a:.42,anim:"door",hinge:{axis:"y",piv:[.86,.85,.8],ang:-1.08},x:[.9,.3,.2]});
-  A(L,"Pokrywa bagażnika",blue,[0,1.02,-1.95],[1.4,.07,.55],{x:[0,2.2,-1.1]});
-  A(L,"Zderzak tylny",blue,[0,.63,-2.06],[1.6,.46,.26],{x:[0,1.6,-1.1]});
-  A(L,"Spojler",blk,[0,1.19,-1.9],[1.35,.05,.3],{x:[0,2.4,-1.4]});
-  A(L,"Lusterko",blue,[-.92,1.02,.62],[.2,.07,.11],{x:[-1.2,1.3,.2]});
-  A(L,"Lusterko",blue,[.92,1.02,.62],[.2,.07,.11],{x:[1.2,1.3,.2]});
-  A(L,"Reflektor",silver,[-.55,.9,1.97],[.38,.15,.06],{x:[-.7,1.3,1.0]});
-  A(L,"Reflektor",silver,[.55,.9,1.97],[.38,.15,.06],{x:[.7,1.3,1.0]});
-  A(L,"Lampa tylna",red,[-.58,.98,-2.08],[.36,.17,.05],{x:[-.6,1.5,-1.4]});
-  A(L,"Lampa tylna",red,[.58,.98,-2.08],[.36,.17,.05],{x:[.6,1.5,-1.4]});
-  /* koła */
-  [[-1,1],[1,1],[-1,-1],[1,-1]].forEach((k,i)=>{
-    const sx=k[0],z=k[1]*1.28;
-    A(L,"Opona","#2b333a",[sx*.87,.36,z],[.72,.32],{cyl:1,axis:"x",x:[sx*1.5,.35,z*.9],
-      i:i===0?["Opony i felgi (klasyczny złoty kolor felg Subaru).","Opona to jedyny kontakt auta z drogą — całe przyspieszanie, hamowanie i skręcanie przechodzi przez cztery plamy wielkości dłoni. Zimą liczy się mieszanka i bieżnik, nie szerokość."]:null});
-    A(L,"Felga",gold,[sx*.88,.36,z],[.50,.24],{cyl:1,axis:"x",x:[sx*1.6,.35,z*.9]});
-    A(L,"Tarcza hamulcowa",silver,[sx*.69,.36,z],[.40,.06],{cyl:1,axis:"x",x:[sx*1.9,.2,z*.95],
-      i:i===0?["Tarcza hamulcowa i zacisk.","Zacisk dociska klocki do tarczy obracającej się z kołem. Tarcie zamienia energię ruchu w ciepło — dlatego po ostrej jeździe tarcze parzą. ABS przerywa hamowanie pulsacyjnie, żeby koła się nie zablokowały."]:null});
-    A(L,"Zacisk",red,[sx*.65,.49,z],[.10,.16,.10],{x:[sx*1.9,.3,z*.95]});
-    A(L,"Amortyzator",silver,[sx*.63,.62,z],[.11,.5,.11],{x:[sx*1.1,-.2,z*.95]});
-  });
-  /* mechanika pod maską */
-  A(L,"Silnik bokser turbo",dark,[0,.70,1.28],[.96,.36,.56],{x:[0,-.4,.6],
-    i:["Silnik bokser 2.0 turbo: 4 cylindry leżą poziomo, po dwa na stronę.","Boxer jest krótki i niski, więc pasuje przed przednią osią i nie podnosi maski. Dzięki temu auto ma niski środek ciężkości i lepszy balans niż typowy samochód z silnikiem rzędowym."]});
-  A(L,"Intercooler",silver,[0,.95,1.08],[.82,.10,.46],{x:[0,.9,.2],
-    i:["Intercooler top-mount — chłodnica powietrza doładowanego na górze silnika.","Turbo spręża powietrze, ale przy sprężaniu się ono grzeje. Ciepłe powietrze ma mniej tlenu, więc traci się część zysku. Intercooler schładza je powietrzem z zewnątrz (w Subaru przez wlot w masce)."]});
-  A(L,"Turbo",silver,[-.60,.82,1.08],[.26,.26,.26],{x:[-.8,.3,.3],
-    i:["Turbosprężarka. Spaliny kręcą turbinę, a ta przez wspólną oś sprężarkę.","Sprężarka wpycha do silnika więcej powietrza, więc można spalić więcej paliwa i mieć więcej mocy z małego silnika. Turbodziura to chwila, zanim spaliny rozkręcą turbinę."]});
-  A(L,"Chłodnica",dark,[0,.66,1.92],[1.1,.44,.08],{x:[0,-.2,1.5],
-    i:["Chłodnica wody i wentylator.","Płyn odbiera ciepło z silnika i oddaje je powietrzu przepływającemu przez chłodnicę. Wentylator włącza się w korku, gdy auto stoi i nie ma naturalnego nadmuchu. Termostat pilnuje temperatury ok. 90°C."]});
-  A(L,"Akumulator",blk,[.58,.88,1.62],[.24,.18,.2],{x:[.6,.8,.9],
-    i:["Akumulator 12 V.","Magazyn prądu: uruchamia rozrusznik i zasila elektronikę, gdy silnik nie pracuje. Alternator ładuje go w czasie jazdy. W nowych autach jest też układ odzyskiwania energii z hamowania."]});
-  A(L,"Wydech",silver,[0,.30,-1.5],[.12,1.1],{cyl:1,axis:"z",x:[0,-.7,-1.0],
-    i:["Wydech z katalizatorem i tłumikiem.","Spaliny przechodzą przez katalizator, który zamienia trujące składniki w mniej szkodliwe, potem przez tłumik, który wycisza pulsacje. W turbo auto kolektor wydechowy idzie najpierw do turbiny."]});
-  A(L,"Bak paliwa",gold,[0,.58,-1.35],[1.0,.24,.7],{x:[0,-.8,-.7],
-    i:["Zbiornik paliwa, pod tylną kanapą.","Pompa w baku tłoczy paliwo do silnika. W napędzie AWD obok baku biegnie wał napędowy na tylną oś — dlatego bak bywa dzielony na dwie komory."]});
-  A(L,"Fotel",blk,[-.33,.9,-.25],[.42,.48,.52],{x:[-.2,.5,.3]});
-  A(L,"Fotel",blk,[.33,.9,-.25],[.42,.48,.52],{x:[.2,.5,.3]});
-  A(L,"Kierownica",blk,[-.34,1.0,.45],[.34,.05],{cyl:1,axis:"z",r:[-25,0,0],x:[-.5,.8,.7]});
-  return L;
-}
-
-/* ---------- interakcja ---------- */
-const camPos=()=>[cam.t[0]+fromCam([0,0,cam.dist])[0],cam.t[1]+fromCam([0,0,cam.dist])[1],cam.t[2]+fromCam([0,0,cam.dist])[2]];
-function ray(px,py){
-  const o=camPos();
-  const off=fromCam([(px-w/2)*cam.dist/F,-(py-h/2)*cam.dist/F,0]);
-  const p1=[cam.t[0]+off[0],cam.t[1]+off[1],cam.t[2]+off[2]];
-  return[o,norm([p1[0]-o[0],p1[1]-o[1],p1[2]-o[2]])];
-}
-function rayBox(o,d,mn,mx){
-  let t0=0,t1=1e9;
-  for(let i=0;i<3;i++){
-    if(Math.abs(d[i])<1e-7){if(o[i]<mn[i]||o[i]>mx[i])return null;continue}
-    let a=(mn[i]-o[i])/d[i],b=(mx[i]-o[i])/d[i];
-    if(a>b){const t=a;a=b;b=t}
-    if(a>t0)t0=a;if(b<t1)t1=b;
-    if(t0>t1)return null;
-  }
-  return t0;
-}
-function pick(px,py){
-  const[o,d]=ray(px,py);let best=null,bt=1e9;
-  for(const p of parts){if(!p.pick)continue;
-    const V=buildVerts(p);const mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
-    for(const v of V){for(let i=0;i<3;i++){if(v[i]<mn[i])mn[i]=v[i];if(v[i]>mx[i])mx[i]=v[i]}}
-    const t=rayBox(o,d,mn,mx);
-    if(t!==null&&t>0&&t<bt){bt=t;best=p}
-  }
-  return best;
-}
-function showInfo(p){
-  const info=$("#pdat");
-  if(!p){info.innerHTML='<span class="mu">Kliknij dowolną część auta, żeby ją przybliżyć i przeczytać, do czego służy.</span>';return}
-  info.innerHTML='<button class="close" aria-label="Zamknij">×</button><h3>'+p.n+"</h3><p><b>Co to jest:</b> "+p.i[0]+"</p><p><b>Jak działa:</b> "+p.i[1]+"</p>";
-  const b=info.querySelector(".close");if(b)b.onclick=()=>reset();
-}
-function focus(p){
-  sel=p;
-  const V=buildVerts(p);let c=[0,0,0];
-  for(const v of V){c[0]+=v[0];c[1]+=v[1];c[2]+=v[2]}
-  c=c.map(x=>x/V.length);
-  cam.gt=c;
-  const m=Math.max(p.s[0],p.s[1],p.s[2]||0);
-  cam.gdist=clamp(m*1.9+.9,1.2,9);
-  hoodGoal=p.anim==="hood"?0:hoodGoal;
-  showInfo(p);mark("3d");
-}
-function reset(){
-  sel=null;cam.gt=[0,.62,0];cam.gdist=6.8;cam.pitch=.38;
-  showInfo(null);$("#hud").textContent=label();
-}
-function label(){return(car==="porsche"?"Porsche 911 GT3 RS":"Subaru Impreza WRX")+(exGoal>.5?" · Ultra 3D":"")}
-function load(kind){
-  car=kind;parts=kind==="porsche"?porsche():subaru();
-  sel=null;exGoal=0;explode=0;hoodGoal=0;hoodT=0;doorGoal=0;doorT=0;
-  cam.gt=[0,.62,0];cam.t=[0,.62,0];cam.gdist=6.8;cam.pitch=.38;
-  $("#hud").textContent=label();showInfo(null);
-  $("#bHood").disabled=kind!=="subaru";$("#bDoor").disabled=kind!=="subaru";
-  $("#bExplode").textContent="💥 Ultra 3D — rozłóż auto";
-}
-
-/* ---------- sterowanie ---------- */
-const ptrs=new Map();
-let down=null,moved=0,lastPinch=0;
-cv.addEventListener("pointerdown",e=>{
-  try{cv.setPointerCapture(e.pointerId)}catch(err){}
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===1){down={x:e.clientX,y:e.clientY,t:performance.now()};moved=0;dragging=true;idle=performance.now()}
-  if(ptrs.size===2){const a=[...ptrs.values()];lastPinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}
-});
-cv.addEventListener("pointermove",e=>{
-  if(!ptrs.has(e.pointerId))return;
-  const prev=ptrs.get(e.pointerId);
-  const dx=e.clientX-prev.x,dy=e.clientY-prev.y;
-  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===2){
-    const a=[...ptrs.values()];const d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-    if(lastPinch>0&&d>0){cam.gdist=clamp(cam.gdist*(lastPinch/d),1.2,14);cam.dist=cam.gdist}
-    lastPinch=d;moved=99;return;
-  }
-  if(dragging){
-    moved+=Math.abs(dx)+Math.abs(dy);
-    cam.yaw-=dx*.008;
-    cam.pitch=clamp(cam.pitch+dy*.005,.02,1.25);
-    idle=performance.now();
-  }
-});
-function endPtr(e){
-  if(!ptrs.has(e.pointerId))return;
-  ptrs.delete(e.pointerId);lastPinch=0;
-  if(ptrs.size===0){
-    dragging=false;
-    if(down&&moved<9&&performance.now()-down.t<500){
-      const r=cv.getBoundingClientRect();
-      const px=e.clientX-r.left,py=e.clientY-r.top;
-      const hit=pick(px,py);
-      if(hit)focus(hit);
-    }
-    down=null;
-  }
-}
-cv.addEventListener("pointerup",endPtr);
-cv.addEventListener("pointercancel",endPtr);
-cv.addEventListener("wheel",e=>{e.preventDefault();cam.gdist=clamp(cam.gdist*(1+e.deltaY*.0012),1.2,14);idle=performance.now()},{passive:false});
-
-$("#bExplode").onclick=()=>{
-  exGoal=exGoal>.5?0:1;
-  $("#bExplode").textContent=exGoal>.5?"🧩 Złóż auto z powrotem":"💥 Ultra 3D — rozłóż auto";
-  $("#hud").textContent=label();
-  if(exGoal>.5){if(!sel){cam.gdist=12.4;cam.pitch=.44}mark("3d")}
-  else if(!sel){cam.gdist=6.8;cam.pitch=.38}
-};
-$("#bHood").onclick=()=>{hoodGoal=hoodGoal>.5?0:1;
-  $("#bHood").textContent=hoodGoal>.5?"Zamknij maskę":"Podnieś maskę";
-  if(hoodGoal>.5){sel=null;showInfo(null);cam.gt=[0,.68,.55];cam.gdist=7.6;cam.pitch=.44;mark("3d")}};
-$("#bDoor").onclick=()=>{doorGoal=doorGoal>.5?0:1;
-  $("#bDoor").textContent=doorGoal>.5?"Zamknij drzwi":"Otwórz drzwi";
-  if(doorGoal>.5){mark("3d")}};
-$("#bReset").onclick=()=>{
-  hoodGoal=0;doorGoal=0;exGoal=0;explode=0;
-  $("#bHood").textContent="Podnieś maskę";$("#bDoor").textContent="Otwórz drzwi";
-  $("#bExplode").textContent="💥 Ultra 3D — rozłóż auto";
-  reset();
-};
-$$("[data-car]").forEach(b=>b.onclick=()=>{
-  $$("[data-car]").forEach(x=>x.classList.toggle("on",x===b));
-  load(b.dataset.car);
-});
-
-/* ---------- rysowanie ---------- */
-function resize(){
-  const r=cv.getBoundingClientRect();
-  if(!r.width)return false;
-  const dpr=Math.min(2,window.devicePixelRatio||1);
-  const W=Math.round(r.width*dpr),H=Math.round(r.height*dpr);
-  if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
-  w=r.width;h=r.height;F=Math.min(w,h)*1.2;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  return true;
-}
-function line3(a,b,col){
-  const p1=project(a),p2=project(b);
-  if(p1.d<.2||p2.d<.2)return;
-  ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
-}
-function drawScene(){
-  if(!resize())return;
-  ctx.clearRect(0,0,w,h);
-  /* podłoga */
-  ctx.lineWidth=1;
-  for(let x=-4;x<=4.001;x+=.5)line3([x,0,-4.5],[x,0,4.5],"rgba(120,190,220,.10)");
-  for(let z=-4.5;z<=4.501;z+=.5)line3([-4,0,z],[4,0,z],"rgba(120,190,220,.10)");
-  const list=[];
-  const eye=camPos();
-  const NEAR=.12;
-  for(const p of parts){
-    const V=buildVerts(p);p._v=V;
-    const CV=V.map(toCam);
-    const D=CV.map(c=>cam.dist-c[2]);
-    const pc=[0,0,0];
-    for(const v of V){pc[0]+=v[0];pc[1]+=v[1];pc[2]+=v[2]}
-    pc[0]/=V.length;pc[1]/=V.length;pc[2]/=V.length;
-    for(const f of p.geo.faces){
-      const a=V[f[0]],b=V[f[1]],c=V[f[2]];
-      let n=norm(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));
-      let cx=0,cy=0,cz=0;
-      for(const i of f){cx+=V[i][0];cy+=V[i][1];cz+=V[i][2]}
-      cx/=f.length;cy/=f.length;cz/=f.length;
-      /* normalna zawsze na zewnątrz bryły */
-      if(dot(n,[cx-pc[0],cy-pc[1],cz-pc[2]])<0)n=[-n[0],-n[1],-n[2]];
-      if(dot(n,[eye[0]-cx,eye[1]-cy,eye[2]-cz])<=0)continue;
-      /* przytnij ścianę do płaszczyzny kamery, żeby nic nie znikało przy zbliżeniu */
-      const poly=[];
-      for(let i=0;i<f.length;i++){
-        const i0=f[i],i1=f[(i+1)%f.length];
-        const d0=D[i0],d1=D[i1],in0=d0>=NEAR,in1=d1>=NEAR;
-        if(in0)poly.push([CV[i0][0],CV[i0][1],d0]);
-        if(in0!==in1){
-          const t=(NEAR-d0)/(d1-d0);
-          poly.push([CV[i0][0]+(CV[i1][0]-CV[i0][0])*t,CV[i0][1]+(CV[i1][1]-CV[i0][1])*t,NEAR]);
-        }
-      }
-      if(poly.length<3)continue;
-      const lig=.58+.44*Math.max(0,dot(n,LIGHT))+.20*Math.max(0,dot(n,LIGHT2));
-      const pts=poly.map(q=>({x:w/2+q[0]*F/q[2],y:h/2-q[1]*F/q[2],d:q[2]}));
-      let dep=0;for(const q of pts)dep+=q.d;dep/=pts.length;
-      const isSel=p===sel;
-      list.push({p,pts,dep,fill:rgba(p.rgb,isSel?Math.min(1.55,lig*1.25):lig,p.a),sel:isSel});
-    }
-  }
-  list.sort((a,b)=>b.dep-a.dep);
-  ctx.lineJoin="round";
-  for(const it of list){
-    ctx.beginPath();
-    ctx.moveTo(it.pts[0].x,it.pts[0].y);
-    for(let i=1;i<it.pts.length;i++)ctx.lineTo(it.pts[i].x,it.pts[i].y);
-    ctx.closePath();
-    ctx.fillStyle=it.fill;ctx.fill();
-    ctx.lineWidth=it.sel?2:.7;
-    ctx.strokeStyle=it.sel?"#8fe3ff":"rgba(0,0,0,.30)";
-    ctx.stroke();
-  }
-}
-
-let last=0;
-function loop(t){
-  requestAnimationFrame(loop);
-  const sec=document.getElementById("t5");
-  if(!sec||!sec.classList.contains("on"))return;
-  const dt=Math.min(.05,(t-last)/1000||.016);last=t;
-  cam.dist+=(cam.gdist-cam.dist)*Math.min(1,dt*8);
-  cam.t[0]+=(cam.gt[0]-cam.t[0])*Math.min(1,dt*5);
-  cam.t[1]+=(cam.gt[1]-cam.t[1])*Math.min(1,dt*5);
-  cam.t[2]+=(cam.gt[2]-cam.t[2])*Math.min(1,dt*5);
-  explode+=(exGoal-explode)*Math.min(1,dt*4);
-  hoodT+=(hoodGoal-hoodT)*Math.min(1,dt*4);
-  doorT+=(doorGoal-doorT)*Math.min(1,dt*4);
-  if(!dragging&&ptrs.size===0&&t-idle>3500)cam.yaw+=dt*.22;
-  drawScene();
-}
-
-/* start */
-load("porsche");
-requestAnimationFrame(loop);
-window.addEventListener("resize",()=>resize());
-})();
 </script>
 
 <script type="importmap">
@@ -1199,13 +722,14 @@ import {RoomEnvironment} from "./lib/environments/RoomEnvironment.js";
 import {GLTFLoader} from "./lib/loaders/GLTFLoader.js";
 import {MeshoptDecoder} from "./lib/meshopt_decoder.module.js";
 
-const sec=document.getElementById("t6");
+const sec=document.getElementById("t5");
 if(sec){
 const canvas=document.getElementById("cvP"),hud=document.getElementById("hudP"),
  ovl=document.getElementById("loadP"),pw=document.getElementById("progWrap"),
  pb=document.getElementById("progP"),pt=document.getElementById("pctP"),
  bLoad=document.getElementById("bLoadP"),bSpin=document.getElementById("bSpinP"),
- bReset=document.getElementById("bResetP"),info=document.getElementById("pdatP");
+ bReset=document.getElementById("bResetP"),info=document.getElementById("pdatP"),
+ bExplode=document.getElementById("bExplodeP");
 const idleMsg=info.innerHTML;
 const T=(t,d)=>({t,d});
 const RULES=[
@@ -1258,9 +782,51 @@ function pick(ev){
 
 function resize(){if(!R.rend)return;const w=canvas.clientWidth||canvas.parentElement.clientWidth,h=canvas.clientHeight||w*0.75;R.rend.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix();}
 
-function loop(){
+/* exploded view — każda siatka odsuwa się od środka auta */
+function buildExplode(){
+  const root=R.root;root.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(root),center=box.getCenter(new THREE.Vector3()),
+        span=box.getSize(new THREE.Vector3()).length();
+  const tmp=new THREE.Box3(),wc=new THREE.Vector3(),pq=new THREE.Quaternion(),ps=new THREE.Vector3(),pp=new THREE.Vector3();
+  const items=[];
+  root.traverse(o=>{
+    if(!o.isMesh||!o.parent)return;
+    tmp.setFromObject(o);if(tmp.isEmpty())return;
+    tmp.getCenter(wc);
+    const off=wc.clone().sub(center),len=off.length();
+    if(len<1e-6)off.set(0,1,0);else off.normalize();
+    off.multiplyScalar(span*.03+len*.55);
+    off.y+=span*.02;
+    o.parent.matrixWorld.decompose(pp,pq,ps);
+    const local=off.applyQuaternion(pq.clone().invert());
+    if(ps.x)local.x/=ps.x;if(ps.y)local.y/=ps.y;if(ps.z)local.z/=ps.z;
+    items.push({m:o,base:o.position.clone(),off:local});
+  });
+  R.explodeItems=items;R.explodeT=0;R.explodeGoal=0;R.explodeFrom=0;
+}
+function setExplode(on){
+  const changed=R.explodeGoal!==(on?1:0);
+  R.explodeFrom=R.explodeT;R.explodeStart=performance.now();
+  R.explodeGoal=on?1:0;
+  bExplode.classList.toggle("on",on);
+  bExplode.textContent=on?"🧩 Złóż model":"💥 Exploded view — rozłóż";
+  if(!R.ready||!changed)return;
+  const k=on?1.55:1/1.55;
+  const off=R.cam.position.clone().sub(R.ctl.target).multiplyScalar(k);
+  R.cam.position.copy(R.ctl.target).add(off);
+}
+
+let prevT=0;
+function loop(ts){
   requestAnimationFrame(loop);
-  if(!R.ready||!sec.classList.contains("on"))return;
+  if(!R.ready||!sec.classList.contains("on")){prevT=ts;return;}
+  const dt=Math.min(.05,((ts-prevT)/1000)||.016);prevT=ts;
+  if(R.explodeItems&&R.explodeT!==R.explodeGoal){
+    const p=Math.min(1,(performance.now()-(R.explodeStart||0))/900);
+    const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    R.explodeT=p>=1?R.explodeGoal:R.explodeFrom+(R.explodeGoal-R.explodeFrom)*e;
+    for(const it of R.explodeItems)it.m.position.copy(it.base).addScaledVector(it.off,R.explodeT);
+  }
   R.ctl.update();
   if(R.focus){
     R.ctl.target.lerp(R.focus.c,.14);
@@ -1306,6 +872,7 @@ async function start(){
   ctl.minDistance=Math.max(.5,size.y*.55);ctl.maxDistance=far*3.4;ctl.update();
   R.minD=ctl.minDistance;R.maxD=ctl.maxDistance;
   R.scene=scene;R.cam=cam;R.ctl=ctl;R.rend=rend;R.root=root;R.ready=true;
+  buildExplode();bExplode.disabled=false;
   resize();window.addEventListener("resize",resize);
   let tris=0,meshes=0;root.traverse(n=>{if(n.isMesh){meshes++;const g=n.geometry;if(g&&g.index)tris+=g.index.count/3;else if(g)tris+=g.attributes.position.count/3;}});
   ovl.style.display="none";
@@ -1319,7 +886,8 @@ bLoad.onclick=async()=>{
   catch(e){ovl.innerHTML='<div style="max-width:330px">Nie udało się wczytać modelu.<br><span class="mu" style="font-size:13px">'+(e&&e.message?e.message:String(e))+'</span><br><br><span class="mu" style="font-size:13px">Strona musi być otwarta przez serwer http (na przykład GitHub Pages), a plik <code>models/porsche-992-gt3-rs.glb</code> musi leżeć obok HTML-a. Otwarcie pliku z dysku (file://) zablokuje wczytywanie modułów.</span></div>';}
 };
 bSpin.onclick=()=>{if(!R.ctl)return;R.ctl.autoRotate=!R.ctl.autoRotate;bSpin.classList.toggle("on",R.ctl.autoRotate);bSpin.textContent=R.ctl.autoRotate?"⏸ Zatrzymaj obrót":"▶ Włącz obrót";};
-bReset.onclick=()=>{if(!R.ready)return;showIdle();R.ctl.reset();};
+bExplode.onclick=()=>{if(!R.ready||!R.explodeItems)return;setExplode(R.explodeGoal<.5);};
+bReset.onclick=()=>{if(!R.ready)return;setExplode(false);showIdle();R.ctl.reset();};
 
 let down=null;
 canvas.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};});
