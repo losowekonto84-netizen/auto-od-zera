@@ -437,7 +437,7 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 <section id="t5">
 <h2>Prawdziwy model 3D: Porsche 911 GT3 RS (992)</h2>
 <p><b>Prawdziwy model glTF</b>: 903 tysiące trójkątów, 41 tekstur, osobne siatki dla każdej śrubki. Możesz go obracać, przybliżać i <b>kliknąć dowolną część</b>, żeby zobaczyć, jak się nazywa i do czego służy.</p>
-<p>Model składa się z <b>361 osobnych siatek</b>, więc obsługuje pełny <b>exploded view</b>: przycisk niżej rozsuwa wszystkie elementy od środka auta we <b>wszystkie strony</b> — felgi jadą na boki, panele nadwozia i szyby na zewnątrz, podwozie w dół, a skrzydło w górę. Każdy element dostaje własny kierunek, więc nawet kawałki leżące obok siebie (np. dwie części dachu) się rozdzielają. Drugie kliknięcie składa wszystko z powrotem.</p>
+<p>Model składa się z <b>361 osobnych siatek</b>, więc obsługuje pełny <b>exploded view</b>: przycisk niżej odsuwa całe podzespoły — <b>koła</b> jadą na boki, <b>drzwi</b> odsuwają się od karoserii, a <b>przednia pokrywa</b> wysuwa się do przodu i w górę. Nadwozie, szyby i skrzydło zostają na swoim miejscu. W tym trybie widoczne są tylko opisane elementy — czarne wnętrze, silnik, zawieszenie i podwozie są ukrywane, żeby nie zasłaniały widoku. Drugie kliknięcie składa wszystko z powrotem.</p>
 <p class="mu">Model wczyta się dopiero po kliknięciu — dzięki temu reszta strony (silnik, quiz, słowniczek) otwiera się natychmiast i nie pobiera 8,6 MB na zapas.</p>
 
 <div class="figure" style="padding:8px">
@@ -762,7 +762,7 @@ function pick(ev){
   const r=canvas.getBoundingClientRect();
   const p={x:((ev.clientX-r.left)/r.width)*2-1,y:-((ev.clientY-r.top)/r.height)*2+1};
   const ray=new THREE.Raycaster();ray.setFromCamera(p,R.cam);
-  const hits=ray.intersectObject(R.root,true);
+  const hits=ray.intersectObject(R.root,true).filter(h=>{let o=h.object;while(o){if(!o.visible)return false;o=o.parent}return true});
   if(!hits.length){showIdle();return;}
   const hit=hits[0].object,nm=nameOf(hit),o=cls(nm);
   let re=null;for(const [rx] of RULES)if(rx.test(nm)){re=rx;break;}
@@ -782,31 +782,39 @@ function pick(ev){
 
 function resize(){if(!R.rend)return;const w=canvas.clientWidth||canvas.parentElement.clientWidth,h=canvas.clientHeight||w*0.75;R.rend.setSize(w,h,false);R.cam.aspect=w/h;R.cam.updateProjectionMatrix();}
 
-/* exploded view — części odjeżdżają w swoich kierunkach (koła na boki,
-m   maska do przodu, skrzydło w górę, wnętrze i szyby warstwami w górę) */
-function explodeVec(x,y,z,i){
-  const d=new THREE.Vector3(x,y,z),len=d.length();
-  if(len<1e-6)d.set(0,1,.05);else d.normalize();
-  const h1=((i*73)%97)/97-.5,h2=((i*31)%89)/89,h3=((i*53)%83)/83-.5;
-  d.x+=h1*.3;d.y+=h3*.15;d.z+=h3*.3;d.normalize();
-  return d.multiplyScalar(.5+len*.68+h2*.32);
-}
+/* w trybie exploded zostają tylko opisane, widoczne podzespoły —
+   drobne i czarne elementy wnętrza są ukrywane, żeby nie zasłaniały widoku */
 function buildExplode(){
   const root=R.root;root.updateMatrixWorld(true);
+  let rn=null;root.traverse(o=>{if(!rn&&/^RootNode/i.test(o.name))rn=o;});
+  const host=rn||root;
   const box=new THREE.Box3().setFromObject(root),center=box.getCenter(new THREE.Vector3());
   const tmp=new THREE.Box3(),wc=new THREE.Vector3(),pq=new THREE.Quaternion(),ps=new THREE.Vector3(),pp=new THREE.Vector3();
-  const items=[];
-  root.traverse(o=>{
-    if(!o.isMesh||!o.parent)return;
-    tmp.setFromObject(o);if(tmp.isEmpty())return;
-    tmp.getCenter(wc);
-    const off=explodeVec(wc.x-center.x,wc.y-center.y,wc.z-center.z,items.length);
-    o.parent.matrixWorld.decompose(pp,pq,ps);
-    const local=off.applyQuaternion(pq.clone().invert());
+  const items=[],hidden=[];
+  const add=(g,offWorld)=>{
+    g.parent.matrixWorld.decompose(pp,pq,ps);
+    const local=offWorld.clone().applyQuaternion(pq.clone().invert());
     if(ps.x)local.x/=ps.x;if(ps.y)local.y/=ps.y;if(ps.z)local.z/=ps.z;
-    items.push({m:o,base:o.position.clone(),off:local});
-  });
-  R.explodeItems=items;R.explodeT=0;R.explodeGoal=0;R.explodeFrom=0;
+    items.push({n:g,base:g.position.clone(),off:local});
+  };
+  const wheels=[],doors=[],hoods=[];
+  for(const g of host.children){
+    const nm=g.name||"";
+    if(/^wheel/i.test(nm))wheels.push(g);
+    else if(/^door/i.test(nm))doors.push(g);
+    else if(/^hood/i.test(nm))hoods.push(g);
+    else if(!/body_|ext_|headlight|taillight|mirror|window/i.test(nm))hidden.push(g);
+  }
+  for(const g of wheels){
+    tmp.setFromObject(g);tmp.getCenter(wc);
+    add(g,new THREE.Vector3((wc.x>=center.x?1:-1)*1.05,0,0));
+  }
+  for(const g of doors){
+    tmp.setFromObject(g);tmp.getCenter(wc);
+    add(g,new THREE.Vector3((wc.x>=center.x?1:-1)*.95,.12,0));
+  }
+  for(const g of hoods)add(g,new THREE.Vector3(0,.35,.65));
+  R.explodeItems=items;R.hiddenItems=hidden;R.explodeT=0;R.explodeGoal=0;R.explodeFrom=0;
 }
 function setExplode(on){
   const changed=R.explodeGoal!==(on?1:0);
@@ -815,7 +823,8 @@ function setExplode(on){
   bExplode.classList.toggle("on",on);
   bExplode.textContent=on?"🧩 Złóż model":"💥 Exploded view — rozłóż";
   if(!R.ready||!changed)return;
-  const k=on?1.75:1/1.75;
+  if(R.hiddenItems)for(const m of R.hiddenItems)m.visible=!on;
+  const k=on?1.45:1/1.45;
   const off=R.cam.position.clone().sub(R.ctl.target).multiplyScalar(k);
   R.cam.position.copy(R.ctl.target).add(off);
 }
@@ -829,8 +838,7 @@ function loop(ts){
     const p=Math.min(1,(performance.now()-(R.explodeStart||0))/900);
     const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     R.explodeT=p>=1?R.explodeGoal:R.explodeFrom+(R.explodeGoal-R.explodeFrom)*e;
-    for(const it of R.explodeItems)it.m.position.copy(it.base).addScaledVector(it.off,R.explodeT);
-    if(R.floor)R.floor.position.y=R.floorY-1.05*R.explodeT;
+    for(const it of R.explodeItems)it.n.position.copy(it.base).addScaledVector(it.off,R.explodeT);
   }
   R.ctl.update();
   if(R.focus){
