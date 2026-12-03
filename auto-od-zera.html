@@ -437,7 +437,7 @@ td,th{border:1px solid var(--ln);padding:6px 8px;text-align:left;vertical-align:
 <section id="t5">
 <h2>Prawdziwy model 3D: Porsche 911 GT3 RS (992)</h2>
 <p><b>Prawdziwy model glTF</b>: 903 tysiące trójkątów, 41 tekstur, osobne siatki dla każdej śrubki. Możesz go obracać, przybliżać i <b>kliknąć dowolną część</b>, żeby zobaczyć, jak się nazywa i do czego służy.</p>
-<p>Model składa się z <b>361 osobnych siatek</b>, więc obsługuje pełny <b>exploded view</b>: przycisk niżej odsuwa podzespoły od nadwozia — koła i zaciski jadą na boki, drzwi odsuwają się od karoserii, a przednia pokrywa wysuwa się do przodu i w górę. Nadwozie, szyby, wnętrze i skrzydło zostają na miejscu, więc dokładnie widać, co gdzie leży. Drugie kliknięcie składa wszystko z powrotem.</p>
+<p>Model składa się z <b>361 osobnych siatek</b>, więc obsługuje pełny <b>exploded view</b>: przycisk niżej rozsuwa wszystkie elementy od środka auta we <b>wszystkie strony</b> — felgi jadą na boki, panele nadwozia i szyby na zewnątrz, podwozie w dół, a skrzydło w górę. Każdy element dostaje własny kierunek, więc nawet kawałki leżące obok siebie (np. dwie części dachu) się rozdzielają. Drugie kliknięcie składa wszystko z powrotem.</p>
 <p class="mu">Model wczyta się dopiero po kliknięciu — dzięki temu reszta strony (silnik, quiz, słowniczek) otwiera się natychmiast i nie pobiera 8,6 MB na zapas.</p>
 
 <div class="figure" style="padding:8px">
@@ -784,14 +784,12 @@ function resize(){if(!R.rend)return;const w=canvas.clientWidth||canvas.parentEle
 
 /* exploded view — części odjeżdżają w swoich kierunkach (koła na boki,
 m   maska do przodu, skrzydło w górę, wnętrze i szyby warstwami w górę) */
-function chainOf(o){let s="",n=o;for(let i=0;i<6&&n;i++,n=n.parent)s+=" "+(n.name||"");return s.toLowerCase();}
-function explodeVec(chain,x,z){
-  const side=x>=0?1:-1,front=z>=0?1:-1,v=new THREE.Vector3();
-  if(/wheel|tyre|tire|disc_|brake_|caliper/.test(chain)){v.x=side*.95;}
-  else if(/susp/.test(chain)){v.x=side*.6;}
-  else if(/door/.test(chain)){v.x=side*.45;}
-  else if(/hood|bonnet/.test(chain)){v.z=front*.45;v.y=.15;}
-  return v;
+function explodeVec(x,y,z,i){
+  const d=new THREE.Vector3(x,y,z),len=d.length();
+  if(len<1e-6)d.set(0,1,.05);else d.normalize();
+  const h1=((i*73)%97)/97-.5,h2=((i*31)%89)/89,h3=((i*53)%83)/83-.5;
+  d.x+=h1*.3;d.y+=h3*.15;d.z+=h3*.3;d.normalize();
+  return d.multiplyScalar(.5+len*.68+h2*.32);
 }
 function buildExplode(){
   const root=R.root;root.updateMatrixWorld(true);
@@ -802,7 +800,7 @@ function buildExplode(){
     if(!o.isMesh||!o.parent)return;
     tmp.setFromObject(o);if(tmp.isEmpty())return;
     tmp.getCenter(wc);
-    const off=explodeVec(chainOf(o),wc.x-center.x,wc.z-center.z);
+    const off=explodeVec(wc.x-center.x,wc.y-center.y,wc.z-center.z,items.length);
     o.parent.matrixWorld.decompose(pp,pq,ps);
     const local=off.applyQuaternion(pq.clone().invert());
     if(ps.x)local.x/=ps.x;if(ps.y)local.y/=ps.y;if(ps.z)local.z/=ps.z;
@@ -817,7 +815,7 @@ function setExplode(on){
   bExplode.classList.toggle("on",on);
   bExplode.textContent=on?"🧩 Złóż model":"💥 Exploded view — rozłóż";
   if(!R.ready||!changed)return;
-  const k=on?1.35:1/1.35;
+  const k=on?1.75:1/1.75;
   const off=R.cam.position.clone().sub(R.ctl.target).multiplyScalar(k);
   R.cam.position.copy(R.ctl.target).add(off);
 }
@@ -832,7 +830,7 @@ function loop(ts){
     const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     R.explodeT=p>=1?R.explodeGoal:R.explodeFrom+(R.explodeGoal-R.explodeFrom)*e;
     for(const it of R.explodeItems)it.m.position.copy(it.base).addScaledVector(it.off,R.explodeT);
-    if(R.floor)R.floor.position.y=R.floorY-.12*R.explodeT;
+    if(R.floor)R.floor.position.y=R.floorY-1.05*R.explodeT;
   }
   R.ctl.update();
   if(R.focus){
